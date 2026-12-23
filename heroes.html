@@ -232,7 +232,7 @@
         <p class="skill-desc" id="skill-desc"></p>
       </div>
 
-      <div class="bio-head">Biography <span id="hero-region"></span></div>
+      <div class="bio-head">Brief Description <span id="hero-region"></span></div>
       <div class="bio" id="hero-bio"></div>
     </div>
   </div>
@@ -262,6 +262,7 @@
 <!-- Hero data: add one file per hero in /heroes -->
 <script src="heroes/mnemonia.js"></script>
 <script src="heroes/kaelen.js"></script>
+<script src="heroes/theonisus.js"></script>
 <script src="heroes/locked.js"></script>
 
 <script>
@@ -377,6 +378,10 @@ function currentForm() {
 }
 
 function renderStage() {
+  const stageEl = document.querySelector('.stage');
+  stageEl.style.backgroundImage = selected && selected.background ? `url("${selected.background}")` : '';
+  stageEl.style.backgroundSize = 'cover';
+  stageEl.style.backgroundPosition = 'center';
   const form = currentForm();
   const artSrc = form ? (viewMode === 'full' ? form.fullscreen : form.splash) : null;
 
