@@ -3,9 +3,9 @@ window.HEROES = window.HEROES || [];
 window.HEROES.push({
   id: 'hrothgar',
   name: 'HROTHGAR',
-  title: 'TBD',
-  role: 'Role - TBD',
-  region: 'TBD',
+  title: 'The Orc Warrunner',
+  role: 'Bruiser - Juggernaut',
+  region: 'The Eastern Harshland',
   unlocked: true,
   palette: { primary: '#d9573b', accent: '#c8aa6e', glow: '#ffd2b8' },
   portrait: 'assets/portraits/hroth_face.webp',
