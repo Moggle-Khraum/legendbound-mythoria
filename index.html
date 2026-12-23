@@ -10,7 +10,6 @@
 <style>
   :root {
     --bg: #07040f;
-    --panel: rgba(20, 12, 38, 0.92);
     --purple: #b48cff;
     --purple-bright: #e2d2ff;
     --purple-dim: #5b3d8f;
@@ -74,6 +73,7 @@
   .card.active { border: 2px solid var(--purple); box-shadow: 0 0 16px rgba(180,140,255,0.6); }
   .card.locked { opacity: .5; cursor: not-allowed; }
   .card .emblem { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .card .portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .card .name {
     position: relative; width: 100%; padding: 14px 2px 4px; text-align: center;
     font-size: 8.5px; font-weight: 700; letter-spacing: .1em;
@@ -99,7 +99,7 @@
     border: 1.5px solid rgba(180,140,255,0.45);
     background: radial-gradient(circle at 50% 35%, #2a1950, #0b0716);
     color: var(--purple); display: flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0; transition: all .18s;
+    cursor: pointer; padding: 0; transition: all .18s; overflow: visible;
   }
   .skill:hover { border-color: var(--purple-bright); transform: translateY(-2px); }
   .skill.active {
@@ -107,6 +107,7 @@
     box-shadow: 0 0 16px rgba(180,140,255,0.7);
   }
   .skill svg { width: 22px; height: 22px; }
+  .skill img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
   .skill-key {
     position: absolute; bottom: -4px; right: -4px; font-size: 9px; font-weight: 800;
     padding: 1px 4px; border-radius: 3px; background: #07040f; border: 1px solid var(--gold); color: var(--text);
@@ -150,6 +151,7 @@
 
   .stage { flex: 1; position: relative; height: 100%; overflow: hidden; background: #05030c; }
   #stage-canvas { width: 100%; height: 100%; display: block; }
+  .stage-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .stage-tag {
     position: absolute; top: 14px; right: 16px; padding: 5px 12px; border-radius: 4px;
     background: rgba(7,4,15,0.75); border: 1px solid rgba(180,140,255,0.4);
@@ -161,6 +163,17 @@
     font-family: 'Cinzel', serif; font-weight: 900; font-size: 40px; letter-spacing: .14em;
     color: rgba(240,230,255,0.95); margin: 0; text-shadow: 0 4px 16px rgba(0,0,0,.95);
   }
+
+  .stage-controls {
+    position: absolute; bottom: 14px; left: 16px; display: flex; gap: 8px; z-index: 3;
+  }
+  .ctl {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--purple-bright); background: rgba(7,4,15,.8);
+    border: 1px solid var(--purple-dim); padding: 6px 12px; border-radius: 4px; cursor: pointer;
+  }
+  .ctl:hover { border-color: var(--purple-bright); }
+  .ctl.active { border-color: var(--purple); box-shadow: 0 0 12px rgba(180,140,255,.5); }
 </style>
 </head>
 <body>
@@ -176,7 +189,7 @@
 
     <div class="roster" id="roster"></div>
 
-    <div class="details" id="details">
+    <div class="details hidden" id="details">
       <div class="divider">◆</div>
       <h1 class="hero-name" id="hero-name"></h1>
       <p class="hero-title" id="hero-title"></p>
@@ -205,50 +218,28 @@
 
 <section class="stage">
   <canvas id="stage-canvas"></canvas>
+  <img id="stage-img" class="stage-art hidden" alt="">
+
   <div class="stage-tag hidden" id="stage-tag">Aurelia Grand Capital</div>
   <div class="stage-watermark hidden" id="watermark">
     <p class="sub" id="stage-sub"></p>
     <h2 class="big" id="stage-name"></h2>
   </div>
+
+  <div class="stage-controls hidden" id="stage-controls">
+    <button class="ctl active" data-mode="splash" type="button">Splash Art</button>
+    <button class="ctl" data-mode="full" type="button">Full Screen</button>
+    <button class="ctl hidden" id="btn-form" type="button">Form</button>
+  </div>
 </section>
 
+<!-- Hero data: add one file per hero in /heroes -->
+<script src="heroes/mnemonia.js"></script>
+<script src="heroes/kaelen.js"></script>
+<script src="heroes/locked.js"></script>
+
 <script>
-const CHAMPIONS = [
-  {
-    id: 'mnemonia', name: 'MNEMONIA', title: 'The Sound of Harmony',
-    role: 'Support • Harmonic Weaver', region: 'Aurelia Capital', unlocked: true,
-    palette: { primary: '#b48cff', accent: '#d8b76a', glow: '#7ef7ec' },
-    bio: [
-      'Within the sunlit spires of Aurelia, the Grand Capital of Harmony, Mnemonia serves as the High Cantor of the Resonant Altar. Born beneath a rare celestial alignment, she hears the living melody woven into every stone and soul of the empire.',
-      'Standing atop the ancient altar, she plucks her golden astral harp to mend fractured wards, calm civil discord, and shield the capital\'s defenders with symphonies of starlight.'
-    ],
-    skills: [
-      { key: 'P', slot: 'Passive', name: 'Echoes of Memory', cost: 'Innate Aura', desc: 'Every third ability cast emits a harmonic pulse, restoring mana to nearby allies and granting 15% bonus movement speed.' },
-      { key: 'Q', slot: 'Skill I', name: 'Astral Chord', cost: '50 Mana • 6s CD', desc: 'Plucks three luminous strings that arc forward, damaging enemies in a line while healing the lowest-health nearby ally.' },
-      { key: 'W', slot: 'Skill II', name: 'Sanctuary Resonance', cost: '65 Mana • 11s CD', desc: 'Inscribes a harmonic circle beneath an ally, granting a shield that blocks projectiles and echoes back magic damage.' },
-      { key: 'E', slot: 'Skill III', name: 'Crescendo Wave', cost: '70 Mana • 13s CD', desc: 'Unleashes an expanding wave of golden sound that slows enemies in its radius and cleanses crowd control from allies.' },
-      { key: 'R', slot: 'Ultimate', name: 'Symphony of the Capital', cost: '100 Mana • 80s CD', desc: 'Channels the chorus of Aurelia for 3.5 seconds, granting nearby allies damage reduction and empowered abilities.' }
-    ]
-  },
-  {
-    id: 'kaelen', name: 'KAELEN', title: 'Vanguard of the High Gate',
-    role: 'Fighter • Royal Sentinel', region: 'Aurelia Citadel', unlocked: true,
-    palette: { primary: '#f59e0b', accent: '#eab308', glow: '#fde68a' },
-    bio: [
-      'Commander of the First Bastion guarding Aurelia\'s capital gates, Kaelen wields a sun-tempered greatsword forged beneath the Royal Altar.',
-      'Where Mnemonia inspires the capital through song, Kaelen stands as its unyielding shield.'
-    ],
-    skills: [
-      { key: 'P', slot: 'Passive', name: 'Citadel Resolve', cost: 'Innate', desc: 'Standing near allies grants bonus armor and magic resistance, increasing for each nearby ally.' },
-      { key: 'Q', slot: 'Skill I', name: 'Sovereign Cleave', cost: '40 Mana • 5s CD', desc: 'Sweeps a sun-forged blade in a wide arc, dealing physical damage and searing enemy armor.' },
-      { key: 'W', slot: 'Skill II', name: 'Aegis of the Gate', cost: '60 Mana • 12s CD', desc: 'Raises a golden banner-shield, reducing incoming frontal damage by 50% for 2.5 seconds.' },
-      { key: 'E', slot: 'Skill III', name: 'Vanguard Lunge', cost: '55 Mana • 11s CD', desc: 'Dashes to strike a target, briefly stunning them and empowering the next basic attack.' },
-      { key: 'R', slot: 'Ultimate', name: 'Decree of Dawn', cost: '100 Mana • 75s CD', desc: 'Slams the greatsword into the altar, summoning a pillar of solar fire that knocks up enemies.' }
-    ]
-  },
-  { id: 'seraphina', name: 'SERAPHINA', title: 'Chronicle Keeper', role: 'Mage • Starlight Archivist', region: 'Grand Library', unlocked: false },
-  { id: 'aurelius', name: 'AURELIUS', title: 'Crown Sovereign', role: 'Tank • High Arbiter', region: 'Imperial Spire', unlocked: false }
-];
+const CHAMPIONS = window.HEROES;
 
 const SKILL_ICONS = [
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9" stroke-linecap="round"/></svg>`,
@@ -261,34 +252,47 @@ const SKILL_ICONS = [
 let selected = null;
 let selectedSkill = 0;
 let detailsOpen = false;
+let viewMode = 'splash';   // 'splash' | 'full'
+let formIndex = 0;
 
 const $ = id => document.getElementById(id);
 const roster = $('roster'), details = $('details'), footer = $('footer');
-const stageCanvas = $('stage-canvas'), stageTag = $('stage-tag'), watermark = $('watermark');
+const stageCanvas = $('stage-canvas'), stageImg = $('stage-img');
+const stageTag = $('stage-tag'), watermark = $('watermark');
+const stageControls = $('stage-controls'), btnForm = $('btn-form');
 
+// ============ ROSTER ============
 function renderRoster() {
   roster.innerHTML = '';
   CHAMPIONS.forEach(c => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `card ${c.unlocked ? '' : 'locked'} ${selected && selected.id === c.id ? 'active' : ''}`;
-    btn.innerHTML = c.unlocked
-      ? `<div class="emblem"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="${c.palette.primary}" stroke-width="1.4"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><div class="name" style="color:#efe9ff">${c.name}</div>`
-      : `<div class="emblem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6b5a8f" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="name" style="color:#6b5a8f">LOCKED</div>`;
-    if (c.unlocked) btn.addEventListener('click', () => selectChampion(c));
+    if (!c.unlocked) {
+      btn.innerHTML = `<div class="emblem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6b5a8f" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="name" style="color:#6b5a8f">LOCKED</div>`;
+    } else {
+      const art = c.portrait
+        ? `<img class="portrait" src="${c.portrait}" alt="${c.name}">`
+        : `<div class="emblem"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="${c.palette ? c.palette.primary : '#b48cff'}" stroke-width="1.4"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>`;
+      btn.innerHTML = `${art}<div class="name" style="color:#efe9ff">${c.name}</div>`;
+      btn.addEventListener('click', () => selectChampion(c));
+    }
     roster.appendChild(btn);
   });
   const idx = selected ? CHAMPIONS.indexOf(selected) + 1 : 0;
   $('roster-status').textContent = `${String(idx).padStart(2,'0')} / ${String(CHAMPIONS.length).padStart(2,'0')}`;
 }
 
+// ============ SELECTION ============
 function selectChampion(c) {
   selected = c;
   selectedSkill = 0;
+  formIndex = 0;
+  viewMode = 'splash';
   detailsOpen = true;
   renderRoster();
   renderDetails();
-  drawStage();
+  renderStage();
 }
 
 function renderDetails() {
@@ -315,7 +319,8 @@ function renderDetails() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `skill ${i === selectedSkill ? 'active' : ''}`;
-    b.innerHTML = `${SKILL_ICONS[i]}<span class="skill-key">${s.key}</span>`;
+    const icon = s.icon ? `<img src="${s.icon}" alt="${s.name}">` : SKILL_ICONS[i];
+    b.innerHTML = `${icon}<span class="skill-key">${s.key}</span>`;
     b.addEventListener('click', () => { selectedSkill = i; renderDetails(); });
     skills.appendChild(b);
   });
@@ -340,6 +345,50 @@ $('close-btn').addEventListener('click', () => {
   renderDetails();
 });
 
+// ============ STAGE VIEW (art, full screen, forms) ============
+function currentForm() {
+  return selected && selected.forms && selected.forms.length ? selected.forms[formIndex] : null;
+}
+
+function renderStage() {
+  const form = currentForm();
+  const artSrc = form ? (viewMode === 'full' ? form.fullscreen : form.splash) : null;
+
+  stageControls.classList.toggle('hidden', !selected);
+  watermark.classList.toggle('hidden', !selected);
+  stageTag.classList.toggle('hidden', !selected);
+
+  document.querySelectorAll('.ctl[data-mode]').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === viewMode));
+
+  const multiForm = !!(selected && selected.forms && selected.forms.length > 1);
+  btnForm.classList.toggle('hidden', !multiForm);
+  btnForm.textContent = form ? `Form: ${form.name}` : '';
+
+  if (artSrc) {
+    stageImg.src = artSrc;
+    stageImg.classList.remove('hidden');
+    stageCanvas.classList.add('hidden');
+  } else {
+    stageImg.classList.add('hidden');
+    stageCanvas.classList.remove('hidden');
+    drawStage();
+  }
+}
+
+document.querySelectorAll('.ctl[data-mode]').forEach(b =>
+  b.addEventListener('click', () => {
+    viewMode = b.dataset.mode;
+    renderStage();
+  }));
+
+btnForm.addEventListener('click', () => {
+  if (!selected || !selected.forms) return;
+  formIndex = (formIndex + 1) % selected.forms.length;
+  renderStage();
+});
+
+// ============ FALLBACK STAGE (canvas altar, used when a hero has no art) ============
 function drawStage() {
   const rect = stageCanvas.parentElement.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -392,12 +441,12 @@ function drawStage() {
   ctx.strokeStyle = '#d8b76a'; ctx.lineWidth = 2; ctx.stroke();
 
   ctx.save();
-  ctx.strokeStyle = selected ? selected.palette.primary : '#6b5a8f';
+  ctx.strokeStyle = selected && selected.palette ? selected.palette.primary : '#6b5a8f';
   ctx.lineWidth = 2.5; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14;
   ctx.beginPath(); ctx.ellipse(ax, ay, arx * 0.72, ary * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  if (selected) {
+  if (selected && selected.palette) {
     const p = selected.palette;
     const ey = ay - h * 0.32;
     const glow = ctx.createRadialGradient(ax, ey, 6, ax, ey, h * 0.3);
@@ -413,17 +462,16 @@ function drawStage() {
     ctx.beginPath(); ctx.arc(ax, ey, h * 0.13, -0.6, Math.PI + 0.6); ctx.stroke();
     ctx.restore();
   }
-
-  watermark.classList.toggle('hidden', !selected);
-  stageTag.classList.toggle('hidden', !selected);
 }
 
-window.addEventListener('resize', drawStage);
+window.addEventListener('resize', () => {
+  if (!stageCanvas.classList.contains('hidden')) drawStage();
+});
 
 window.onload = () => {
   renderRoster();
   renderDetails();
-  drawStage();
+  renderStage();
 };
 </script>
 </body>
