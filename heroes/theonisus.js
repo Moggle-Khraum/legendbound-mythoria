@@ -5,7 +5,7 @@ window.HEROES.push({
   name: 'THEONISUS',
   title: 'The Justicar',
   role: 'Frontline - Vanguard',
-  region: '',
+  region: 'Arkum Sanctum',
   unlocked: true,
   palette: { primary: '#f5d08a', accent: '#d8b76a', glow: '#fff3c4' },
   portrait: 'assets/portraits/theo_face.png',

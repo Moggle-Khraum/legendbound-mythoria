@@ -5,7 +5,7 @@ window.HEROES.push({
   name: 'OPHISELIA',
   title: 'The Coiling Oracle',
   role: 'Mage - Crowd Control',
-  region: '',
+  region: 'Sunken Archive Temple',
   unlocked: true,
   palette: { primary: '#7ef7ec', accent: '#d8b76a', glow: '#e0fffb' },
   portrait: 'assets/portraits/ophi_face.png',
