@@ -14,8 +14,8 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Theonisus.png', fullscreen: 'assets/full/full_theo.png' }
   ],
   bio: [
-    'Theonisus, the Justicar is a melee Strength hero built to stand on the front line and keep his team alive. A paladin of the First Light, he shields the weak and judges the wicked wherever hope fades, using healing, barriers, and crowd control to sustain allies and control fights.',
-    'With Persistence, Holy Light, Inner Fire, Repulse, and God’s Hands, he is a durable sustain-and-CC frontliner hero.'
+    'Within the sunlit spires of Aurelia, the Grand Capital of Harmony, Theonisus, the Justicar serves as a paladin of the Omneus Deux, the holy order of the Church of Arkum Sanctum. Sworn to the First Light, he takes his place where the line breaks and hears the cries of the weak above the clash of steel.',
+    'Wherever hope fades, he judges the wicked with a steady hand, raising barriers and binding enemies in place so his allies may endure. As a melee Strength hero, he holds the front line, keeping his companions alive through healing and crowd control.'
   ],
   skills: [
     {
