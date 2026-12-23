@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Selection HUD — Mnemonia, the Sound of Harmony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07040f;
+    --purple: #b48cff;
+    --purple-bright: #e2d2ff;
+    --purple-dim: #5b3d8f;
+    --gold: #d8b76a;
+    --text: #efe9ff;
+    --muted: #a79cc4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: 'Inter', sans-serif; user-select: none;
+  }
+  body { display: flex; }
+  .display { font-family: 'Cinzel', serif; }
+
+  .sidebar {
+    width: 41%; min-width: 280px; max-width: 460px;
+    height: 100%; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, rgba(30,16,56,0.97), rgba(10,6,22,0.99));
+    border-right: 1px solid rgba(180,140,255,0.35);
+    box-shadow: 12px 0 40px rgba(0,0,0,0.85);
+    z-index: 2;
+  }
+  .sidebar-body {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 18px 20px; -webkit-overflow-scrolling: touch;
+  }
+  .sidebar-body::-webkit-scrollbar { width: 6px; }
+  .sidebar-body::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 9999px; }
+
+  .divider {
+    display: flex; align-items: center; gap: 10px; color: var(--purple);
+    font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; margin: 14px 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+  }
+  .heading {
+    text-align: center; font-family: 'Cinzel', serif; font-weight: 700;
+    font-size: 22px; letter-spacing: 0.12em; color: var(--purple-bright);
+    text-shadow: 0 0 14px rgba(180,140,255,0.6); margin: 4px 0 12px;
+  }
+
+  .roster {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    padding: 8px; border: 1px solid rgba(180,140,255,0.35);
+    border-radius: 8px; background: rgba(7,4,15,0.85);
+  }
+  .card {
+    position: relative; aspect-ratio: 4 / 4.6; border-radius: 6px; overflow: hidden;
+    border: 1px solid rgba(91,61,143,0.8);
+    background: linear-gradient(180deg, #241540, #0b0716);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    cursor: pointer; transition: transform .18s, border-color .2s, box-shadow .2s;
+    padding: 0; color: inherit; font: inherit;
+  }
+  .card:hover:not(.locked) { border-color: var(--purple-bright); transform: translateY(-1px); }
+  .card.active { border: 2px solid var(--purple); box-shadow: 0 0 16px rgba(180,140,255,0.6); }
+  .card.locked { opacity: .5; cursor: not-allowed; }
+  .card .emblem { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .card .portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card .name {
+    position: relative; width: 100%; padding: 14px 2px 4px; text-align: center;
+    font-size: 8.5px; font-weight: 700; letter-spacing: .1em;
+    background: linear-gradient(0deg, #07040f 40%, transparent);
+  }
+
+  .details { margin-top: 18px; }
+  .hero-name {
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: 30px;
+    letter-spacing: .08em; color: var(--purple-bright); text-align: center; margin: 0;
+  }
+  .hero-title { text-align: center; font-style: italic; color: var(--gold); margin: 6px 0 0; font-size: 14px; }
+  .role { display: flex; justify-content: center; margin-top: 10px; }
+  .role span {
+    font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 4px; color: #d8c6ff;
+    background: rgba(180,140,255,0.12); border: 1px solid rgba(180,140,255,0.45);
+  }
+
+  .skills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 4px; }
+  .skill {
+    position: relative; aspect-ratio: 1; border-radius: 50%;
+    border: 1.5px solid rgba(180,140,255,0.45);
+    background: radial-gradient(circle at 50% 35%, #2a1950, #0b0716);
+    color: var(--purple); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; transition: all .18s; overflow: visible;
+  }
+  .skill:hover { border-color: var(--purple-bright); transform: translateY(-2px); }
+  .skill.active {
+    border: 2px solid var(--purple-bright); color: #fff;
+    box-shadow: 0 0 16px rgba(180,140,255,0.7);
+  }
+  .skill svg { width: 22px; height: 22px; }
+  .skill img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .skill-key {
+    position: absolute; bottom: -4px; right: -4px; font-size: 9px; font-weight: 800;
+    padding: 1px 4px; border-radius: 3px; background: #07040f; border: 1px solid var(--gold); color: var(--text);
+  }
+
+  .skill-box {
+    margin-top: 14px; padding: 12px; border-radius: 6px;
+    background: rgba(7,4,15,0.95); border: 1px solid var(--purple-dim);
+  }
+  .skill-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .skill-title { font-size: 13px; font-weight: 700; margin: 0; }
+  .skill-cost {
+    font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    color: var(--purple-bright); background: rgba(180,140,255,0.12); border: 1px solid rgba(180,140,255,0.35);
+    white-space: nowrap;
+  }
+  .skill-desc { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 8px 0 0; }
+
+  .bio-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin: 18px 0 8px; padding-top: 14px;
+    border-top: 1px solid rgba(91,61,143,0.6);
+  }
+  .bio-head span { color: var(--muted); letter-spacing: .1em; font-weight: 500; }
+  .bio p { font-size: 12.5px; line-height: 1.7; color: #d9cff0; margin: 0 0 10px; }
+
+  .hidden { display: none !important; }
+
+  .footer {
+    flex-shrink: 0; padding: 12px 20px; background: #0a0614;
+    border-top: 1px solid rgba(91,61,143,0.6);
+  }
+  .close-btn {
+    width: 100%; padding: 10px; border-radius: 6px; cursor: pointer;
+    font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--purple-bright); background: linear-gradient(180deg, #2a1950, #120a24);
+    border: 2px solid var(--purple); box-shadow: 0 0 18px rgba(180,140,255,0.35);
+  }
+  .close-btn:hover { border-color: var(--purple-bright); color: #fff; }
+
+  .stage { flex: 1; position: relative; height: 100%; overflow: hidden; background: #05030c; }
+  #stage-canvas { width: 100%; height: 100%; display: block; }
+  .stage-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage-tag {
+    position: absolute; top: 14px; right: 16px; padding: 5px 12px; border-radius: 4px;
+    background: rgba(7,4,15,0.75); border: 1px solid rgba(180,140,255,0.4);
+    font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #d8c6ff;
+  }
+  .stage-watermark { position: absolute; bottom: 18px; right: 22px; text-align: right; pointer-events: none; }
+  .stage-watermark .sub { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin: 0; }
+  .stage-watermark .big {
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: 40px; letter-spacing: .14em;
+    color: rgba(240,230,255,0.95); margin: 0; text-shadow: 0 4px 16px rgba(0,0,0,.95);
+  }
+
+  .stage-controls {
+    position: absolute; bottom: 14px; left: 16px; display: flex; gap: 8px; z-index: 3;
+  }
+  .ctl {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--purple-bright); background: rgba(7,4,15,.8);
+    border: 1px solid var(--purple-dim); padding: 6px 12px; border-radius: 4px; cursor: pointer;
+  }
+  .ctl:hover { border-color: var(--purple-bright); }
+  .ctl.active { border-color: var(--purple); box-shadow: 0 0 12px rgba(180,140,255,.5); }
+</style>
+</head>
+<body>
+<a href="categories.html" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:10;font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e2d2ff;text-decoration:none;padding:4px 10px;border:1px solid #5b3d8f;border-radius:4px;background:rgba(7,4,15,.8)">Categories</a>
+
+<aside class="sidebar">
+  <div class="sidebar-body">
+    <div class="display" style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:var(--gold);">
+      <span>CHAMPION SELECT</span>
+      <span id="roster-status" style="color:var(--purple)">--</span>
+    </div>
+
+    <div class="heading">HERO SELECTION</div>
+
+    <div class="roster" id="roster"></div>
+
+    <div class="details hidden" id="details">
+      <div class="divider">◆</div>
+      <h1 class="hero-name" id="hero-name"></h1>
+      <p class="hero-title" id="hero-title"></p>
+      <div class="role"><span id="hero-role"></span></div>
+
+      <div class="divider">Abilities</div>
+      <div class="skills" id="skills"></div>
+
+      <div class="skill-box">
+        <div class="skill-row">
+          <h3 class="skill-title" id="skill-title"></h3>
+          <span class="skill-cost" id="skill-cost"></span>
+        </div>
+        <p class="skill-desc" id="skill-desc"></p>
+      </div>
+
+      <div class="bio-head">Biography <span id="hero-region"></span></div>
+      <div class="bio" id="hero-bio"></div>
+    </div>
+  </div>
+
+  <div class="footer hidden" id="footer">
+    <button class="close-btn" id="close-btn" type="button">Close</button>
+  </div>
+</aside>
+
+<section class="stage">
+  <canvas id="stage-canvas"></canvas>
+  <img id="stage-img" class="stage-art hidden" alt="">
+
+  <div class="stage-tag hidden" id="stage-tag">Aurelia Grand Capital</div>
+  <div class="stage-watermark hidden" id="watermark">
+    <p class="sub" id="stage-sub"></p>
+    <h2 class="big" id="stage-name"></h2>
+  </div>
+
+  <div class="stage-controls hidden" id="stage-controls">
+    <button class="ctl active" data-mode="splash" type="button">Splash Art</button>
+    <button class="ctl" data-mode="full" type="button">Full Screen</button>
+    <button class="ctl hidden" id="btn-form" type="button">Form</button>
+  </div>
+</section>
+
+<!-- Hero data: add one file per hero in /heroes -->
+<script src="heroes/mnemonia.js"></script>
+<script src="heroes/kaelen.js"></script>
+<script src="heroes/locked.js"></script>
+
+<script>
+const CHAMPIONS = window.HEROES;
+
+const SKILL_ICONS = [
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9" stroke-linecap="round"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3c0 7 2 14 6 18 4-4 6-11 6-18" stroke-linecap="round"/><path d="M12 3.5v16M5 7h14" stroke-linecap="round"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l8 3.5v6.2c0 5.1-3.4 9.6-8 10.8-4.6-1.2-8-5.7-8-10.8V5.5L12 2z"/><circle cx="12" cy="11.5" r="2.8"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12h3l2.2-6 3.8 12 3.2-9 2.3 3H22" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 14.9 8.4 22 9.3 16.8 14.1 18.2 21 12 17.6 5.8 21 7.2 14.1 2 9.3 9.1 8.4 12 2"/></svg>`
+];
+
+let selected = null;
+let selectedSkill = 0;
+let detailsOpen = false;
+let viewMode = 'splash';   // 'splash' | 'full'
+let formIndex = 0;
+
+const $ = id => document.getElementById(id);
+const roster = $('roster'), details = $('details'), footer = $('footer');
+const stageCanvas = $('stage-canvas'), stageImg = $('stage-img');
+const stageTag = $('stage-tag'), watermark = $('watermark');
+const stageControls = $('stage-controls'), btnForm = $('btn-form');
+
+// ============ ROSTER ============
+function renderRoster() {
+  roster.innerHTML = '';
+  CHAMPIONS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `card ${c.unlocked ? '' : 'locked'} ${selected && selected.id === c.id ? 'active' : ''}`;
+    if (!c.unlocked) {
+      btn.innerHTML = `<div class="emblem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6b5a8f" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="name" style="color:#6b5a8f">LOCKED</div>`;
+    } else {
+      const art = c.portrait
+        ? `<img class="portrait" src="${c.portrait}" alt="${c.name}">`
+        : `<div class="emblem"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="${c.palette ? c.palette.primary : '#b48cff'}" stroke-width="1.4"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>`;
+      btn.innerHTML = `${art}<div class="name" style="color:#efe9ff">${c.name}</div>`;
+      btn.addEventListener('click', () => selectChampion(c));
+    }
+    roster.appendChild(btn);
+  });
+  const idx = selected ? CHAMPIONS.indexOf(selected) + 1 : 0;
+  $('roster-status').textContent = `${String(idx).padStart(2,'0')} / ${String(CHAMPIONS.length).padStart(2,'0')}`;
+}
+
+// ============ SELECTION ============
+function selectChampion(c) {
+  selected = c;
+  selectedSkill = 0;
+  formIndex = 0;
+  viewMode = 'splash';
+  detailsOpen = true;
+  renderRoster();
+  renderDetails();
+  renderStage();
+}
+
+function renderDetails() {
+  if (!selected || !detailsOpen) {
+    details.classList.add('hidden');
+    footer.classList.add('hidden');
+    return;
+  }
+  details.classList.remove('hidden');
+  footer.classList.remove('hidden');
+
+  $('hero-name').textContent = selected.name;
+  $('hero-title').textContent = selected.title;
+  $('hero-role').textContent = selected.role;
+  $('hero-region').textContent = selected.region;
+  $('hero-bio').innerHTML = selected.bio.map(p => `<p>${p}</p>`).join('');
+  $('stage-sub').textContent = selected.title;
+  $('stage-name').textContent = selected.name;
+  $('stage-tag').textContent = selected.region;
+
+  const skills = $('skills');
+  skills.innerHTML = '';
+  selected.skills.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `skill ${i === selectedSkill ? 'active' : ''}`;
+    const icon = s.icon ? `<img src="${s.icon}" alt="${s.name}">` : SKILL_ICONS[i];
+    b.innerHTML = `${icon}<span class="skill-key">${s.key}</span>`;
+    b.addEventListener('click', () => { selectedSkill = i; renderDetails(); });
+    skills.appendChild(b);
+  });
+
+  const sk = selected.skills[selectedSkill];
+  $('skill-title').textContent = sk.name;
+  $('skill-cost').textContent = sk.cost;
+  $('skill-desc').textContent = sk.desc;
+}
+
+roster.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card || !selected) return;
+  if (card.classList.contains('active') && !detailsOpen) {
+    detailsOpen = true;
+    renderDetails();
+  }
+});
+
+$('close-btn').addEventListener('click', () => {
+  detailsOpen = false;
+  renderDetails();
+});
+
+// ============ STAGE VIEW (art, full screen, forms) ============
+function currentForm() {
+  return selected && selected.forms && selected.forms.length ? selected.forms[formIndex] : null;
+}
+
+function renderStage() {
+  const form = currentForm();
+  const artSrc = form ? (viewMode === 'full' ? form.fullscreen : form.splash) : null;
+
+  stageControls.classList.toggle('hidden', !selected);
+  watermark.classList.toggle('hidden', !selected);
+  stageTag.classList.toggle('hidden', !selected);
+
+  document.querySelectorAll('.ctl[data-mode]').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === viewMode));
+
+  const multiForm = !!(selected && selected.forms && selected.forms.length > 1);
+  btnForm.classList.toggle('hidden', !multiForm);
+  btnForm.textContent = form ? `Form: ${form.name}` : '';
+
+  if (artSrc) {
+    stageImg.src = artSrc;
+    stageImg.classList.remove('hidden');
+    stageCanvas.classList.add('hidden');
+  } else {
+    stageImg.classList.add('hidden');
+    stageCanvas.classList.remove('hidden');
+    drawStage();
+  }
+}
+
+document.querySelectorAll('.ctl[data-mode]').forEach(b =>
+  b.addEventListener('click', () => {
+    viewMode = b.dataset.mode;
+    renderStage();
+  }));
+
+btnForm.addEventListener('click', () => {
+  if (!selected || !selected.forms) return;
+  formIndex = (formIndex + 1) % selected.forms.length;
+  renderStage();
+});
+
+// ============ FALLBACK STAGE (canvas altar, used when a hero has no art) ============
+function drawStage() {
+  const rect = stageCanvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = rect.width, h = rect.height;
+  stageCanvas.width = w * dpr;
+  stageCanvas.height = h * dpr;
+  const ctx = stageCanvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const sky = ctx.createLinearGradient(0, 0, 0, h * 0.75);
+  sky.addColorStop(0, '#0d0524');
+  sky.addColorStop(0.6, '#3a2466');
+  sky.addColorStop(1, '#8a6fc0');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+  const mx = w * 0.72, my = h * 0.25, mr = Math.min(w, h) * 0.13;
+  const moon = ctx.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 2.4);
+  moon.addColorStop(0, 'rgba(230,215,255,0.95)');
+  moon.addColorStop(0.4, 'rgba(180,140,255,0.35)');
+  moon.addColorStop(1, 'rgba(180,140,255,0)');
+  ctx.fillStyle = moon; ctx.beginPath(); ctx.arc(mx, my, mr * 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e8dcff'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+
+  const horizon = h * 0.66;
+  ctx.fillStyle = 'rgba(40,24,70,0.55)';
+  for (let i = 0; i < 12; i++) {
+    const x = (i / 11) * w;
+    const tw = 26 + (i * 17) % 30, th = 70 + (i * 41) % 120;
+    ctx.fillRect(x - tw / 2, horizon - th, tw, th);
+    ctx.beginPath();
+    ctx.moveTo(x - tw * 0.55, horizon - th);
+    ctx.lineTo(x, horizon - th - tw * 1.2);
+    ctx.lineTo(x + tw * 0.55, horizon - th);
+    ctx.fill();
+  }
+
+  const ground = ctx.createLinearGradient(0, horizon, 0, h);
+  ground.addColorStop(0, '#1a0f30');
+  ground.addColorStop(1, '#05030c');
+  ctx.fillStyle = ground; ctx.fillRect(0, horizon, w, h - horizon);
+
+  const ax = w * 0.5, ay = h * 0.84;
+  const arx = Math.min(w * 0.32, 290), ary = Math.min(h * 0.1, 78);
+  ctx.fillStyle = '#09050f';
+  ctx.beginPath(); ctx.ellipse(ax, ay + 16, arx * 1.05, ary * 1.05, 0, 0, Math.PI * 2); ctx.fill();
+  const stone = ctx.createLinearGradient(ax - arx, ay, ax + arx, ay);
+  stone.addColorStop(0, '#2a1d45'); stone.addColorStop(0.5, '#4a3a6e'); stone.addColorStop(1, '#2a1d45');
+  ctx.fillStyle = stone;
+  ctx.beginPath(); ctx.ellipse(ax, ay + 8, arx, ary, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#d8b76a'; ctx.lineWidth = 2; ctx.stroke();
+
+  ctx.save();
+  ctx.strokeStyle = selected && selected.palette ? selected.palette.primary : '#6b5a8f';
+  ctx.lineWidth = 2.5; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14;
+  ctx.beginPath(); ctx.ellipse(ax, ay, arx * 0.72, ary * 0.68, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  if (selected && selected.palette) {
+    const p = selected.palette;
+    const ey = ay - h * 0.32;
+    const glow = ctx.createRadialGradient(ax, ey, 6, ax, ey, h * 0.3);
+    glow.addColorStop(0, p.primary + 'aa');
+    glow.addColorStop(1, p.primary + '00');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(ax, ey, h * 0.3, 0, Math.PI * 2); ctx.fill();
+
+    ctx.save();
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 3; ctx.shadowColor = p.accent; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(ax, ey, h * 0.09, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = p.glow; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(ax, ey, h * 0.13, -0.6, Math.PI + 0.6); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (!stageCanvas.classList.contains('hidden')) drawStage();
+});
+
+window.onload = () => {
+  renderRoster();
+  renderDetails();
+  renderStage();
+};
+</script>
+</body>
+</html>
