@@ -1,6 +1,6 @@
 # Legendbound: Mythoria
 
-A fan-made hero wiki with an interactive hero select screen, inspired by League of Legends and Runeterra. Pure HTML, CSS, and JavaScript, with no build step.
+A fan-made hero wiki with an interactive hero select screen, inspired by League of Legends, Dota 1, Hon, etc. Pure HTML, CSS, and JavaScript, with no build step.
 
 ## Pages
 
