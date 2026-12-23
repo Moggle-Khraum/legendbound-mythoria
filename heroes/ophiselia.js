@@ -13,7 +13,8 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Ophiselia.webp' }
   ],
   bio: [
-    'Description coming soon.'
+    'Beneath the eternal full moon of the Sunken Archive Temple, a mortal priestess once guarded the secrets of a ruined lunar sanctum. She was bound to the Guardian Serpent that slumbered in its depths, and when the bond was sealed, the two became one. Reborn as Ophiselia, the Coiling Oracle, she now carries the serpent’s four arms and its forbidden astral magic.',
+    'Older than the stones that surround her, the Guardian Serpent’s secrets flow through Ophiselia as she slithers through the ruins, answering only to those bold, or foolish, enough to trespass into her domain.'
   ],
   skills: [
     {
