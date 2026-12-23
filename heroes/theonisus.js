@@ -11,7 +11,7 @@ window.HEROES.push({
   portrait: 'assets/portraits/theo_face.webp',
   background: 'assets/backgrounds/bg_theo.webp',
   forms: [
-    { name: 'Base', splash: 'assets/splash/Theonisus.webp', fullscreen: 'assets/full/full_theo.webp' }
+    { name: 'Base', splash: 'assets/splash/Theonisus.webp' }
   ],
   bio: [
     'Within the sunlit spires of Aurelia, the Grand Capital, Theonisus, the Justicar serves as a paladin of the Omneus Deux, the holy order of the Church of Arkum Sanctum. Sworn to the First Light, he takes his place where the line breaks and hears the cries of the weak above the clash of steel.',
