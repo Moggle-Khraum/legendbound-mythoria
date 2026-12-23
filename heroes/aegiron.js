@@ -28,7 +28,7 @@ window.HEROES.push({
     },
     {
       key: 'W', slot: 'Skill II', name: 'Shield Bash', cost: '60 Mana • 10s CD',
-      desc: 'Quickly bashes a nearby enemy with his reflective shield, dealing physical damage and briefly stunning them.<br><strong>Empowered:</strong> Raises his shield to absorb incoming damage, then releases a powerful cone-shaped shockwave in front of him, damaging and knocking back enemies. Damage absorbed increases the shockwave’s damage.',
+      desc: 'Quickly bashes a nearby enemy with his reflective shield, dealing physical damage and briefly stunning them.<br><strong>Empowered:</strong> Raises his shield to absorb incoming damage, then releases a powerful cone-shaped shockwave, damaging and knocking back enemies. Damage absorbed increases the shockwave’s damage.',
       icon: 'assets/skills/demigod-warrior/bash.webp'
     },
     {
