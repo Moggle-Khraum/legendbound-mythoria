@@ -13,7 +13,7 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Mnemonia.png' }
   ],
   bio: [
-    'Within the sunlit spires of Aurelia, the Grand Capital of Harmony, Mnemonia serves as the High Cantor of the Resonant Altar. Born beneath a rare celestial alignment, she hears the living melody woven into every stone and soul of the empire.',
+    'Within the sunlit spires of Aurelia, the Grand Capital, Mnemonia serves as the High Cantor of the Resonant Altar. Born beneath a rare celestial alignment, she hears the living melody woven into every stone and soul of the empire.',
     'Standing atop the ancient altar, she plucks her golden astral harp to mend fractured wards, calm civil discord, and shield the capital\'s defenders with symphonies of starlight.'
   ],
   skills: [

@@ -14,7 +14,7 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Theonisus.png', fullscreen: 'assets/full/full_theo.png' }
   ],
   bio: [
-    'Within the sunlit spires of Aurelia, the Grand Capital of Harmony, Theonisus, the Justicar serves as a paladin of the Omneus Deux, the holy order of the Church of Arkum Sanctum. Sworn to the First Light, he takes his place where the line breaks and hears the cries of the weak above the clash of steel.',
+    'Within the sunlit spires of Aurelia, the Grand Capital, Theonisus, the Justicar serves as a paladin of the Omneus Deux, the holy order of the Church of Arkum Sanctum. Sworn to the First Light, he takes his place where the line breaks and hears the cries of the weak above the clash of steel.',
     'Wherever hope fades, he judges the wicked with a steady hand, raising barriers and binding enemies in place so his allies may endure. As a melee Strength hero, he holds the front line, keeping his companions alive through healing and crowd control.'
   ],
   skills: [
