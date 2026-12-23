@@ -4,7 +4,7 @@ window.HEROES.push({
   id: 'mnemonia',
   name: 'MNEMONIA',
   title: 'The Sound of Harmony',
-  role: 'Support • Harmonic Weaver',
+  role: 'Support - Enchanter',
   region: 'Aurelia Capital',
   unlocked: true,
   palette: { primary: '#b48cff', accent: '#d8b76a', glow: '#7ef7ec' },

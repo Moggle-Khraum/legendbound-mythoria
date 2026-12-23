@@ -4,7 +4,7 @@ window.HEROES.push({
   id: 'theonisus',
   name: 'THEONISUS',
   title: 'The Justicar',
-  role: 'Frontline • Support',
+  role: 'Frontline - Vanguard',
   region: '',
   unlocked: true,
   palette: { primary: '#f5d08a', accent: '#d8b76a', glow: '#fff3c4' },

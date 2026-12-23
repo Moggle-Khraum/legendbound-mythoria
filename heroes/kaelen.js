@@ -4,7 +4,7 @@ window.HEROES.push({
   id: 'kaelen',
   name: 'KAELEN',
   title: 'Vanguard of the High Gate',
-  role: 'Fighter • Royal Sentinel',
+  role: 'Fighter - Royal Sentinel',
   region: 'Aurelia Citadel',
   unlocked: true,
   palette: { primary: '#f59e0b', accent: '#eab308', glow: '#fde68a' },
