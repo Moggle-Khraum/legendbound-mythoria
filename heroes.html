@@ -244,11 +244,6 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 /* Sidebar scrolls again */
 .sidebar-body { width: var(--sb-w); flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 
-/* Force landscape on portrait phones: the whole page turns sideways */
-@media (orientation: portrait) and (max-width: 820px) {
-  html, body { width: 100vh !important; height: 100vw !important; overflow: hidden; }
-  body { position: fixed; top: 0; left: 0; transform-origin: 0 0; transform: translate(0, 100vh) rotate(-90deg); }
-}
 
 /* New type: condensed display face for names, Oswald for subtitles */
 .hero-name, .stage-watermark .big, .heading, .display, .divider, .ctl, .close-btn {
