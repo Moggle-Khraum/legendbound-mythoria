@@ -422,7 +422,7 @@ function currentForm() {
 
 function renderStage() {
   const stageEl = document.querySelector('.stage');
-  stageEl.style.backgroundImage = selected && selected.background ? `url("${selected.background}")` : '';
+  stageEl.style.backgroundImage = selected && selected.background && viewMode === 'full' ? `url("${selected.background}")` : '';
   stageEl.style.backgroundSize = 'cover';
   stageEl.style.backgroundPosition = 'center';
   const form = currentForm();
