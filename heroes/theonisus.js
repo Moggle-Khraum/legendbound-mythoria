@@ -4,8 +4,8 @@ window.HEROES.push({
   id: 'theonisus',
   name: 'THEONISUS',
   title: 'The Justicar',
-  role: 'Frontline • Paladin of the First Light',
-  region: 'The First Light',
+  role: 'Frontline • Support',
+  region: '',
   unlocked: true,
   palette: { primary: '#f5d08a', accent: '#d8b76a', glow: '#fff3c4' },
   portrait: 'assets/portraits/theo_face.png',
@@ -15,13 +15,33 @@ window.HEROES.push({
   ],
   bio: [
     'Theonisus, the Justicar is a melee Strength hero built to stand on the front line and keep his team alive. A paladin of the First Light, he shields the weak and judges the wicked wherever hope fades, using healing, barriers, and crowd control to sustain allies and control fights.',
-    'With Devotion, Holy Light, Inner Fire, Repulse, and God’s Hands, he is a durable sustain-and-CC frontliner hero.'
+    'With Persistence, Holy Light, Inner Fire, Repulse, and God’s Hands, he is a durable sustain-and-CC frontliner hero.'
   ],
   skills: [
-    { key: 'P', slot: 'Passive', name: 'Devotion', cost: '—', desc: 'Description coming soon.', icon: 'assets/skills/demigod-paladin/persistence.png' },
-    { key: 'Q', slot: 'Skill I', name: 'Holy Light', cost: '—', desc: 'Description coming soon.', icon: 'assets/skills/demigod-paladin/holyLight.png' },
-    { key: 'W', slot: 'Skill II', name: 'Inner Fire', cost: '—', desc: 'Description coming soon.', icon: 'assets/skills/demigod-paladin/innerFire.png' },
-    { key: 'E', slot: 'Skill III', name: 'Repulse', cost: '—', desc: 'Description coming soon.', icon: 'assets/skills/demigod-paladin/repulse.png' },
-    { key: 'R', slot: 'Ultimate', name: 'God’s Hands', cost: '—', desc: 'Description coming soon.', icon: 'assets/skills/demigod-paladin/godsHands.png' }
+    {
+      key: 'P', slot: 'Passive', name: 'Persistence', cost: 'Passive',
+      desc: 'Gains a sliver of health while out of combat. Nearby allies also benefit.',
+      icon: 'assets/skills/demigod-paladin/persistence.png'
+    },
+    {
+      key: 'Q', slot: 'Skill I', name: 'Holy Light', cost: '60 Mana • 8s CD',
+      desc: 'Heals allied units in the target area, or deals damage to enemies there.',
+      icon: 'assets/skills/demigod-paladin/holyLight.png'
+    },
+    {
+      key: 'W', slot: 'Skill II', name: 'Inner Fire', cost: '70 Mana • 14s CD',
+      desc: 'Empowers self or a nearby hero, greatly increasing damage, attack speed, and movement speed for a short duration.',
+      icon: 'assets/skills/demigod-paladin/innerFire.png'
+    },
+    {
+      key: 'E', slot: 'Skill III', name: 'Repulse', cost: '80 Mana • 12s CD',
+      desc: 'Casts a powerful magic at the target area. Enemies in its radius are knocked back and stunned briefly, and take damage.',
+      icon: 'assets/skills/demigod-paladin/repulse.png'
+    },
+    {
+      key: 'R', slot: 'Ultimate', name: 'God’s Hands', cost: '150 Mana • 90s CD',
+      desc: 'Casts a global shield that empowers allies and grants them damage-absorbing shields. When a shield expires, it explodes, damaging nearby enemies and healing its target for a small portion of their health.',
+      icon: 'assets/skills/demigod-paladin/godsHands.png'
+    }
   ]
 });
