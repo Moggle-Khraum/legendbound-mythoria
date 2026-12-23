@@ -370,7 +370,7 @@ function renderRoster() {
       btn.innerHTML = `<div class="emblem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6b5a8f" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="name" style="color:#6b5a8f">LOCKED</div>`;
     } else {
       const art = c.portrait
-        ? `<img class="portrait" src="${c.portrait}" alt="${c.name}">`
+        ? `<img class="portrait" src="${c.portrait}" alt="${c.name}" loading="lazy" decoding="async">`
         : `<div class="emblem"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="${c.palette ? c.palette.primary : '#b48cff'}" stroke-width="1.4"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>`;
       btn.innerHTML = `${art}<div class="name" style="color:#efe9ff">${c.name}</div>`;
       btn.addEventListener('click', () => selectChampion(c));
