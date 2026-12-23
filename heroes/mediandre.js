@@ -13,7 +13,8 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Mediandre.webp' }
   ],
   bio: [
-    'Description coming soon.'
+    'Once the beloved daughter of the king of a forgotten kingdom, Mediandre was cherished by her father and loved by the one she would have chosen. Her mother’s greed, however, could not be hidden. To grant her own ambitions power beyond the kingdom, the queen offered her daughter to the black altar in the sacrificial chamber. Her last sight was of her lover and father reaching for her, trying to save her.',
+    'Thousands of years later, she wakes. Her soul endures, bound to the altar that claimed her, with the shackles still locked around her arms. The Shackled Spectre now roams the ruined crypt, dragging her chains through the ruins that were once her home.'
   ],
   skills: [
     {
