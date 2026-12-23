@@ -264,6 +264,12 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 .stage-watermark { max-width: 80%; }
 .stage-watermark .big { white-space: nowrap; font-size: clamp(22px, min(8vh, 12cqi), 72px); }
 .sidebar-body { padding-right: 34px; }
+
+/* Roster: three larger portraits per row */
+.roster { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { aspect-ratio: 4 / 5; }
+.card .name { font-size: clamp(10px, 2.6vmin, 14px); padding: 18px 4px 6px; }
+.card .emblem svg { width: clamp(44px, 12vmin, 64px); height: clamp(44px, 12vmin, 64px); }
 </style>
 </head>
 <body>
