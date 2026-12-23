@@ -1,46 +1,41 @@
 # Legendbound: Mythoria
 
-A fan-made hero wiki with an interactive hero select screen, inspired by League of Legends, Dota 1, Hon, etc. Pure HTML, CSS, and JavaScript, with no build step.
+**The official wiki of Legendbound: Mythoria.**
 
-## Pages
+Explore the heroes, lore, and world of Mythoria through an interactive hero select: browse each champion's portrait, splash art, abilities, and origin story.
 
-| File | What it is |
-|---|---|
-| `index.html` | Entry gate. Touch the seal to open the doors and enter. |
-| `categories.html` | Four categories: Lore, Heroes, Items, Mythoria. Only Heroes is open. |
-| `heroes.html` | Hero select: portrait roster, splash art, abilities, and brief descriptions. |
+## Heroes
 
-## Running it
+| Hero | Title | Role |
+|---|---|---|
+| Mnemonia | The Sound of Harmony | Support - Enchanter |
+| Theonisus | The Justicar | Frontline - Vanguard |
+| Ophiselia | The Coiling Oracle | Mage - Crowd Control |
+| Mediandre | The Shackled Spectre | Bruiser - Crowd Control |
+| Aegiron | The Demigod Warrior | Frontline - Vanguard |
 
-Open `index.html` in a browser, or host the repo with GitHub Pages (Settings → Pages → Deploy from branch `main`, root folder).
+More heroes are on the way.
 
-Hero data loads from local scripts, so the pages also work when opened directly from disk.
+## Categories
 
-## Adding a hero
+- **Heroes:** open now.
+- **Lore**, **Items**, and **Mythoria:** coming soon.
 
-1. Add the art to the `assets/` folders. See [`assets/README.md`](assets/README.md) for names and sizes.
-2. Copy an existing file in `heroes/` (for example `heroes/theonisus.js`) and rename it to the hero's name.
-3. Edit the fields: `name`, `title`, `role`, `region`, `portrait`, `background`, `forms`, `bio`, and `skills`.
+## Visiting the wiki
+
+Open `index.html` to pass through the gate and enter the categories. The site works offline after your first visit, and updates arrive automatically on your next visit or refresh.
+
+## For contributors
+
+Hero data lives in `heroes/`, one file per hero. Art lives in `assets/`. To add a hero:
+
+1. Add the portrait, splash art, and skill icons to the `assets/` folders. See [`assets/README.md`](assets/README.md) for names and sizes.
+2. Copy an existing file in `heroes/` and rename it to the hero's name.
+3. Edit the name, title, role, location, lore, and skills.
 4. Add a `<script src="heroes/<name>.js"></script>` line to `heroes.html`, above `heroes/locked.js`.
 
-Heroes appear in the roster in the order their scripts load. Locked placeholders live in `heroes/locked.js`.
-
-### Hero fields
-
-- `forms`: one entry per form, each with `splash` (the art shown on the stage). Add a second entry to get the Form toggle button.
-- `skills`: five abilities (P, Q, W, E, R). Each has `name`, `cost`, `desc`, and an `icon` image.
-- `background`: optional stage background. Not shown while the splash art is up.
-
-## Project layout
-
-```
-index.html          gate
-categories.html     categories
-heroes.html         hero select
-heroes/             one data file per hero, plus locked.js
-assets/             portraits, splash art, full-screen art, skill icons, backgrounds
-```
+Images can be dropped into `assets/` as PNG or JPG. They're converted to WebP automatically on push.
 
 ## Credits
 
-Hero art and names belong to their creators. This is a non-commercial fan project.
+Legendbound: Mythoria is a fan-made, non-commercial wiki. All characters, names, and art belong to their respective creators.
