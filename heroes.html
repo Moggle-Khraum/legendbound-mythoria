@@ -200,6 +200,47 @@
   .ctl { font-size: 9px; padding: 4px 8px; }
   .stage-tag { top: 8px; right: 8px; }
 }
+/* ===== Final layout: side panel slides, art fits, outlined text ===== */
+:root { --sb-w: clamp(260px, 36vw, 440px); }
+@media (max-width: 820px) { :root { --sb-w: min(72vw, 320px); } }
+
+body { flex-direction: row !important; }
+.sidebar {
+  width: var(--sb-w); min-width: 0; max-width: none; height: 100%;
+  flex-shrink: 0; overflow: hidden; border-right: 1px solid rgba(180,140,255,.35); border-bottom: 0;
+  transition: width .45s ease, border-color .45s ease;
+}
+.sidebar-body { width: var(--sb-w); flex: 0 0 auto; }
+.stage { flex: 1 1 auto; width: auto; min-width: 0; height: 100%; }
+body.collapsed .sidebar { width: 0; border-right-color: transparent; }
+
+.side-toggle {
+  position: fixed; top: 50%; left: var(--sb-w); transform: translate(-50%, -50%);
+  width: 26px; height: 56px; z-index: 6; cursor: pointer; padding: 0;
+  border: 1px solid var(--purple); border-radius: 6px; background: rgba(20,12,38,.95);
+  color: var(--purple-bright); font-size: 22px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 14px rgba(180,140,255,.4);
+  transition: left .45s ease;
+}
+.side-toggle span { display: inline-block; transition: transform .3s ease; }
+body.collapsed .side-toggle { left: 0; transform: translate(0, -50%); }
+body.collapsed .side-toggle span { transform: rotate(180deg); }
+
+/* Art fits the stage instead of cropping */
+.stage-art { object-fit: contain; object-position: center; }
+@media (min-width: 900px) and (min-height: 600px) { .stage-art { object-fit: cover; } }
+
+/* Black outlines so light backgrounds don't hide the text */
+.hero-name, .stage-watermark .big {
+  -webkit-text-stroke: 1.5px #000; paint-order: stroke fill;
+  text-shadow: 0 0 8px #000, 0 3px 14px rgba(0,0,0,.9);
+}
+.stage-watermark .sub, .hero-title, .bio-head, .skill-title {
+  -webkit-text-stroke: .6px #000; paint-order: stroke fill;
+  text-shadow: 0 0 6px #000, 0 2px 8px rgba(0,0,0,.9);
+}
+.stage-tag { text-shadow: 0 1px 3px #000; }
 </style>
 </head>
 <body>
@@ -258,6 +299,8 @@
     <button class="ctl hidden" id="btn-form" type="button">Form</button>
   </div>
 </section>
+
+<button id="side-toggle" class="side-toggle" type="button" aria-label="Show or hide hero panel"><span>&lsaquo;</span></button>
 
 <!-- Hero data: add one file per hero in /heroes -->
 <script src="heroes/mnemonia.js"></script>
@@ -498,6 +541,15 @@ function drawStage() {
 window.addEventListener('resize', () => {
   if (!stageCanvas.classList.contains('hidden')) drawStage();
 });
+
+// Sidebar collapse arrow
+document.getElementById('side-toggle').addEventListener('click', () => {
+  document.body.classList.toggle('collapsed');
+});
+// Re-fit the altar canvas whenever the stage changes size
+new ResizeObserver(() => {
+  if (!stageCanvas.classList.contains('hidden')) drawStage();
+}).observe(document.querySelector('.stage'));
 
 window.onload = () => {
   renderRoster();
