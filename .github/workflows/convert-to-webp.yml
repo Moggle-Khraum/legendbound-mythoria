@@ -1,0 +1,107 @@
+name: Convert images to WebP
+
+on:
+  push:
+    paths:
+      - 'assets/**/*.png'
+      - 'assets/**/*.jpg'
+      - 'assets/**/*.jpeg'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Find PNG and JPG images
+        id: find
+        run: |
+          count=$(find assets -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -eq 0 ]; then
+            echo "No PNG or JPG images found. Nothing to convert."
+            echo "### ✅ Nothing to convert" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Found $count image(s) to convert."
+          fi
+
+      - name: Set up Python
+        if: steps.find.outputs.count != '0'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        if: steps.find.outputs.count != '0'
+        run: pip install pillow
+
+      - name: Convert images to WebP
+        if: steps.find.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+
+          # Max width by folder: portraits and skill icons are small on screen
+          def limits(path):
+              if '/portraits/' in path: return 256, 84
+              if '/skills/' in path: return 128, 88
+              return 1600, 82  # splash, full, backgrounds, anything else
+
+          files = []
+          for ext in ('png', 'jpg', 'jpeg'):
+              files += glob.glob(f'assets/**/*.{ext}', recursive=True)
+              files += glob.glob(f'assets/**/*.{ext.upper()}', recursive=True)
+
+          for src in sorted(set(files)):
+              dst = os.path.splitext(src)[0] + '.webp'
+              max_w, quality = limits(src)
+              im = Image.open(src)
+              im = im.convert('RGBA') if 'A' in im.getbands() else im.convert('RGB')
+              w, h = im.size
+              if w > max_w:
+                  im = im.resize((max_w, round(h * max_w / w)), Image.LANCZOS)
+              im.save(dst, 'WEBP', quality=quality, method=6)
+              os.remove(src)
+              print(f'{src} -> {dst}')
+          PY
+
+      - name: Point code at the new WebP files
+        if: steps.find.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import glob, re
+          pattern = re.compile(r"(assets/[^'\"\s)]+?)\.(png|jpe?g)\b", re.IGNORECASE)
+          targets = glob.glob('heroes/*.js') + ['heroes.html', 'index.html', 'categories.html']
+          for f in targets:
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except FileNotFoundError:
+                  continue
+              new, n = pattern.subn(r"\1.webp", s)
+              if n:
+                  open(f, 'w', encoding='utf-8').write(new)
+                  print(f'{f}: {n} path(s) updated')
+          PY
+
+      - name: Commit and push
+        if: steps.find.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Convert images to WebP [skip ci]"
+            git push
+          fi
+
+      - name: Report success
+        if: steps.find.outputs.count != '0'
+        run: echo "### ✅ Converted ${{ steps.find.outputs.count }} image(s) to WebP" >> "$GITHUB_STEP_SUMMARY"
