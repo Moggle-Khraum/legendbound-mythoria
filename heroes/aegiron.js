@@ -23,17 +23,17 @@ window.HEROES.push({
     },
     {
       key: 'Q', slot: 'Skill I', name: 'Curved Slash', cost: '50 Mana • 6s CD',
-      desc: 'Sweeps his harpe in a wide arc, damaging and bleeding enemies hit. Enemies struck at the center take bonus damage. Empowered: performs a cross-slash. The first slash slows enemies hit, while the second slash deals increased physical damage.',
+      desc: 'Sweeps his harpe in a wide arc, damaging and bleeding enemies hit. Enemies struck at the center take bonus damage.<br><strong>Empowered:</strong> Performs a cross-slash. The first slash slows enemies hit, and the second deals increased physical damage.',
       icon: 'assets/skills/demigod-warrior/harpe.webp'
     },
     {
       key: 'W', slot: 'Skill II', name: 'Shield Bash', cost: '60 Mana • 10s CD',
-      desc: 'Quickly bashes a nearby enemy with his reflective shield, dealing physical damage and briefly stunning them. Empowered: raises his shield to absorb incoming damage, then releases a powerful cone-shaped shockwave in front of him, damaging and knocking back enemies. Damage absorbed increases the shockwave’s damage.',
+      desc: 'Quickly bashes a nearby enemy with his reflective shield, dealing physical damage and briefly stunning them.<br><strong>Empowered:</strong> Raises his shield to absorb incoming damage, then releases a powerful cone-shaped shockwave in front of him, damaging and knocking back enemies. Damage absorbed increases the shockwave’s damage.',
       icon: 'assets/skills/demigod-warrior/bash.webp'
     },
     {
       key: 'E', slot: 'Skill III', name: 'Quickstep', cost: '40 Mana • 8s CD',
-      desc: 'Dashes a short distance toward the target location. Empowered: becomes invisible during the dash, allowing him to reposition without being targeted.',
+      desc: 'Dashes a short distance toward the target location.<br><strong>Empowered:</strong> Becomes invisible during the dash, allowing him to reposition without being targeted.',
       icon: 'assets/skills/demigod-warrior/quick.webp'
     },
     {

@@ -428,7 +428,7 @@ function renderDetails() {
   const sk = selected.skills[selectedSkill];
   $('skill-title').textContent = sk.name;
   $('skill-cost').textContent = sk.cost;
-  $('skill-desc').textContent = sk.desc;
+  $('skill-desc').innerHTML = sk.desc;
 }
 
 roster.addEventListener('click', e => {
