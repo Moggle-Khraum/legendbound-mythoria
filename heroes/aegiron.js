@@ -14,7 +14,7 @@ window.HEROES.push({
   ],
   bio: [
     'Born of a mortal line and a divine inheritance he only recently came to understand, Aegiron carries a harpe and a reflective shield into every battle. His bloodline hardens his body and sharpens his strikes, and those who face him learn that his heritage is more than a legend told in passing.',
-    'For all his divine blood, Aegiron arrived too late. Some say the one he could not reach still lingers in the ruins, and that he has walked the forgotten halls ever since, searching for any answer that might bring her back. Whatever bound him to her, the truth is buried somewhere beneath the chains, and he has not yet stopped looking.'
+    'For all his divine blood, Aegiron arrived too late. Some say the one he could not reach still lingers in the ruins, and that he has walked the forgotten halls ever since, searching for any answer that might bring her back. Once, long before the ruins, he was also bound to a foreign princess from a distant kingdom, though few now remember her name. Whatever bound him to the lost one, the truth is buried somewhere beneath the chains, and he has not yet stopped looking.'
   ],
   skills: [
     {
