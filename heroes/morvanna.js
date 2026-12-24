@@ -3,7 +3,7 @@ window.HEROES = window.HEROES || [];
 window.HEROES.push({
   id: 'morvanna',
   name: 'MORVANNA',
-  title: 'Crimson Warden',
+  title: 'The Crimson Warden',
   role: 'Mage - Universal',
   region: 'Sepulchre of Kings',
   unlocked: true,
