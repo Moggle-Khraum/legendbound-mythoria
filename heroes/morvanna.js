@@ -3,8 +3,8 @@ window.HEROES = window.HEROES || [];
 window.HEROES.push({
   id: 'morvanna',
   name: 'MORVANNA',
-  title: 'TBD',
-  role: 'Role - TBD',
+  title: 'The Petrifying Huntress',
+  role: 'Mage - Universal',
   region: 'TBD',
   unlocked: true,
   palette: { primary: '#8a6fc0', accent: '#c8aa6e', glow: '#e2d2ff' },

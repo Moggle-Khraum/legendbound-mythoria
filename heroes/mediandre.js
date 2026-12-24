@@ -4,7 +4,7 @@ window.HEROES.push({
   id: 'mediandre',
   name: 'MEDIANDRE',
   title: 'The Shackled Spectre',
-  role: 'Bruiser - Crowd Control',
+  role: 'Frontline - Tactician',
   region: 'Ruined Sacrificial Crypt',
   unlocked: true,
   palette: { primary: '#9ff5d0', accent: '#c8aa6e', glow: '#e6fff4' },

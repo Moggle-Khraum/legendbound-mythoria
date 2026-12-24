@@ -4,7 +4,7 @@ window.HEROES.push({
   id: 'hrothgar',
   name: 'HROTHGAR',
   title: 'The Orc Warrunner',
-  role: 'Bruiser - Juggernaut',
+  role: 'Frontline - Bruiser',
   region: 'The Eastern Harshland',
   unlocked: true,
   palette: { primary: '#d9573b', accent: '#c8aa6e', glow: '#ffd2b8' },

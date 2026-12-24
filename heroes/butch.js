@@ -4,7 +4,7 @@ window.HEROES.push({
   id: 'butch',
   name: 'BUTCH',
   title: 'The Corpulent Abomination',
-  role: 'Brawler - Juggernaut',
+  role: 'Frontline - Juggernaut',
   region: 'TBD',
   unlocked: true,
   palette: { primary: '#9bb36b', accent: '#c8aa6e', glow: '#e4f2c2' },
