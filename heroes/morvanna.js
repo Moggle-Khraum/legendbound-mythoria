@@ -3,9 +3,9 @@ window.HEROES = window.HEROES || [];
 window.HEROES.push({
   id: 'morvanna',
   name: 'MORVANNA',
-  title: 'The Petrifying Huntress',
+  title: 'Crimson Warden',
   role: 'Mage - Universal',
-  region: 'TBD',
+  region: 'Sepulchre of Kings',
   unlocked: true,
   palette: { primary: '#8a6fc0', accent: '#c8aa6e', glow: '#e2d2ff' },
   portrait: 'assets/portraits/morv_face.webp',
