@@ -270,6 +270,33 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 .card { aspect-ratio: 4 / 5; }
 .card .name { font-size: clamp(10px, 2.6vmin, 14px); padding: 18px 4px 6px; }
 .card .emblem svg { width: clamp(44px, 12vmin, 64px); height: clamp(44px, 12vmin, 64px); }
+/* Metallic gold lettering, matching the reference */
+.hero-name, .stage-watermark .big {
+  font-family: 'Cinzel', serif !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: .06em !important;
+  color: transparent !important;
+  background: linear-gradient(180deg, #fff3c4 0%, #f2c96b 38%, #c8902e 62%, #f7d98a 78%, #8a5a1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0 !important;
+  paint-order: normal !important;
+  filter: drop-shadow(0 2px 0 #3a2305) drop-shadow(0 0 10px rgba(0,0,0,.85));
+}
+.hero-title, .stage-watermark .sub {
+  font-family: 'Cinzel', serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: .14em !important;
+  color: transparent !important;
+  background: linear-gradient(180deg, #f7e2a0 0%, #d4a34a 55%, #9a6a22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0 !important;
+  filter: drop-shadow(0 2px 0 #2a1a04) drop-shadow(0 0 8px rgba(0,0,0,.85));
+}
 </style>
 </head>
 <body>
