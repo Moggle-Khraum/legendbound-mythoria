@@ -13,7 +13,9 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/fornax.webp' }
   ],
   bio: [
-    'Description coming soon.'
+    'Before Fornax ever drew breath, two brilliant minds sought to create something that neither craftsmanship nor ingenuity could achieve alone. One was a master of the forge, whose hands could shape the hardest metals into extraordinary creations. The other was a master builder, an inventor whose designs pushed the boundaries of engineering and arcane technology.',
+    'Together, they envisioned a guardian unlike anything the world had ever seen: a being that combined the resilience of forged steel with the brilliance of mechanical ingenuity. Their collaboration produced something extraordinary. Yet, somewhere along the way, the partnership that brought this creation to life fell apart. Whatever disagreement divided its creators was never resolved, and the two would never again work together.',
+    'Fornax remained, carrying within its very construction the remnants of two extraordinary legacies. Neither creator claimed it entirely, yet both had left something unmistakably theirs within it. Now, the guardian walks its own path, fulfilling a purpose that perhaps even its creators never fully understood.'
   ],
   skills: [
     {
