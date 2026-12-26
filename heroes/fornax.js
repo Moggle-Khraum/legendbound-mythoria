@@ -5,7 +5,7 @@ window.HEROES.push({
   name: 'FORNAX',
   title: 'The Magitech Construct',
   role: 'Support - Tactician',
-  region: 'TBD',
+  region: 'Cogspire Foundry',
   unlocked: true,
   palette: { primary: '#5fd4ff', accent: '#c8aa6e', glow: '#d4f4ff' },
   portrait: 'assets/portraits/fornax_face.webp',

@@ -5,7 +5,7 @@ window.HEROES.push({
   name: 'OZKAR',
   title: 'The Artificer',
   role: 'Mage - Tactician',
-  region: 'TBD',
+  region: 'Brasswind Atelier',
   unlocked: true,
   palette: { primary: '#f0a84a', accent: '#c8aa6e', glow: '#ffe2a8' },
   portrait: 'assets/portraits/oz_face.webp',

@@ -5,7 +5,7 @@ window.HEROES.push({
   name: 'BUTCH',
   title: 'The Corpulent Abomination',
   role: 'Frontline - Juggernaut',
-  region: 'TBD',
+  region: 'The Festering Gorge',
   unlocked: true,
   palette: { primary: '#9bb36b', accent: '#c8aa6e', glow: '#e4f2c2' },
   portrait: 'assets/portraits/butch_face.webp',

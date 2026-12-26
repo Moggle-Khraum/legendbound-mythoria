@@ -5,7 +5,7 @@ window.HEROES.push({
   name: 'IGNICIUS',
   title: 'The Ironheart Forger',
   role: 'Frontline - Vanguard',
-  region: 'TBD',
+  region: 'Emberdeep Forge',
   unlocked: true,
   palette: { primary: '#ff7a3d', accent: '#c8aa6e', glow: '#ffd2a8' },
   portrait: 'assets/portraits/igni_face.webp',
