@@ -13,7 +13,10 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Ozkar.webp' }
   ],
   bio: [
-    'An eccentric magitech inventor who turns the battlefield into his personal laboratory. Ozkar combines advanced machinery, automated combat units, and powerful arcane technology to overwhelm enemies while providing protection and utility for his allies.'
+    'Once a brilliant but eccentric inventor, Ozkar dedicated his life to uncovering the secrets of magic and machinery. Refusing to accept the limitations of conventional spellcraft, he sought to merge arcane energy with mechanical ingenuity, creating inventions capable of fighting, protecting, and thinking beyond their original purpose.',
+    'His greatest achievement, the <strong>MAGNUM OPUS</strong>, is a revolutionary device that allows him to instantly reconfigure and enhance his creations. Armed with an arsenal of automated machines, <strong>Gearbot Drones</strong>, and experimental arcane weapons, Ozkar now ventures across the world in search of new discoveries.',
+    'To Ozkar, every battlefield is a laboratory, every enemy is an experiment, and every failure is simply another step toward his next great invention.',
+    '<em>“Eureka! Oh, this is going to be magnificent!”</em>'
   ],
   skills: [
     {
