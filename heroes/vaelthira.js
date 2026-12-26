@@ -19,23 +19,28 @@ window.HEROES.push({
   skills: [
     {
       key: 'P', slot: 'Passive', name: 'Heartroot Resonance', cost: 'Passive',
-      desc: 'Vaelthira’s attacks and abilities apply <strong>Verdant Marks</strong> to enemies. Upon reaching the required stacks, the target becomes briefly immobilized by spectral vines, empowering Vaelthira’s next basic attack.'
+      desc: 'Vaelthira’s attacks and abilities apply <strong>Verdant Marks</strong> to enemies. Upon reaching the required stacks, the target becomes briefly immobilized by spectral vines, empowering Vaelthira’s next basic attack.',
+      icon: 'assets/skills/vaelthira/resonance.webp'
     },
     {
       key: 'Q', slot: 'Skill I', name: 'Tripleshot', cost: '50 Mana • 7s CD',
-      desc: 'Activates her enchanted bow, causing each basic attack to fire three arrows in a spread, dealing physical damage and applying <strong>Verdant Marks</strong>. Each empowered attack consumes mana.'
+      desc: 'Activates her enchanted bow, causing each basic attack to fire three arrows in a spread, dealing physical damage and applying <strong>Verdant Marks</strong>. Each empowered attack consumes mana.',
+      icon: 'assets/skills/vaelthira/tripleshot.webp'
     },
     {
       key: 'W', slot: 'Skill II', name: 'Mystic Serpent', cost: '60 Mana • 11s CD',
-      desc: 'Releases a magical serpent that pierces through enemies, dealing magic damage.<br><strong>Recast:</strong> The serpent manifests its enormous jaws and chomps the ground, dealing magic damage and stunning enemies caught in the impact.'
+      desc: 'Releases a magical serpent that pierces through enemies, dealing magic damage.<br><strong>Recast:</strong> The serpent manifests its enormous jaws and chomps the ground, dealing magic damage and stunning enemies caught in the impact.',
+      icon: 'assets/skills/vaelthira/snake.webp'
     },
     {
       key: 'E', slot: 'Skill III', name: 'Verdant Shield', cost: '55 Mana • 12s CD',
-      desc: 'Grants herself or an allied champion an enchanted shield that absorbs incoming damage for a duration.'
+      desc: 'Grants herself or an allied champion an enchanted shield that absorbs incoming damage for a duration.',
+      icon: 'assets/skills/vaelthira/shield.webp'
     },
     {
       key: 'R', slot: 'Ultimate', name: 'Forest’s Judgment', cost: '120 Mana • 100s CD',
-      desc: 'Marks a large area, summoning enormous roots and spectral serpents from beneath the ground after a short delay, dealing massive magic damage and knocking up enemies caught within.'
+      desc: 'Marks a large area, summoning enormous roots and spectral serpents from beneath the ground after a short delay, dealing massive magic damage and knocking up enemies caught within.',
+      icon: 'assets/skills/vaelthira/judgement.webp'
     }
   ]
 });
