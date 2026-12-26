@@ -263,7 +263,6 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 .hero-name { white-space: nowrap; font-size: clamp(18px, min(9vh, 19cqi), 60px); }
 .stage-watermark { max-width: 80%; }
 .stage-watermark .big { white-space: nowrap; font-size: clamp(22px, min(8vh, 12cqi), 72px); }
-.sidebar-body { padding-right: 34px; }
 
 /* Roster: three larger portraits per row */
 .roster { grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -329,6 +328,8 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   -webkit-text-fill-color: #c9a24e !important;
   filter: drop-shadow(0 2px 2px rgba(0,0,0,.9)) !important;
 }
+/* Names fit their box: size follows the name length */
+.fit-name { display: block; white-space: nowrap; line-height: 1.05; }
 </style>
 </head>
 <body>
@@ -346,7 +347,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 
     <div class="details hidden" id="details">
       <div class="divider">◆</div>
-      <h1 class="hero-name" id="hero-name"></h1>
+      <h1 class="hero-name fit-name" id="hero-name" data-max="52"></h1>
       <p class="hero-title" id="hero-title"></p>
       <div class="role"><span id="hero-role"></span></div>
 
@@ -378,7 +379,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   <div class="stage-tag hidden" id="stage-tag">Aurelia Grand Capital</div>
   <div class="stage-watermark hidden" id="watermark">
     <p class="sub" id="stage-sub"></p>
-    <h2 class="big" id="stage-name"></h2>
+    <h2 class="big fit-name" id="stage-name" data-max="72"></h2>
   </div>
 
   <div class="stage-controls hidden" id="stage-controls">
@@ -460,6 +461,34 @@ function selectChampion(c) {
   renderStage();
 }
 
+
+// Size a name so it fills its box: longer names get smaller, shorter names grow
+function fitName(el, box) {
+  if (!el || !box) return;
+  const max = parseFloat(el.dataset.max || 60);
+  const min = 14;
+  const avail = box.clientWidth;
+  if (!avail) return;
+  let size = max;
+  el.style.fontSize = size + 'px';
+  // scale in one step from measured width, then correct once for font rounding
+  for (let i = 0; i < 3; i++) {
+    const w = el.scrollWidth;
+    if (!w) break;
+    size = Math.max(min, Math.min(max, size * (avail / w)));
+    el.style.fontSize = size + 'px';
+  }
+  while (el.scrollWidth > avail && size > min) {
+    size -= 1;
+    el.style.fontSize = size + 'px';
+  }
+}
+function fitAllNames() {
+  fitName($('hero-name'), $('hero-name').parentElement);
+  fitName($('stage-name'), $('watermark'));
+}
+window.addEventListener('resize', fitAllNames);
+
 function renderDetails() {
   if (!selected || !detailsOpen) {
     details.classList.add('hidden');
@@ -476,6 +505,7 @@ function renderDetails() {
   $('hero-bio').innerHTML = selected.bio.map(p => `<p>${p}</p>`).join('');
   $('stage-sub').textContent = selected.title;
   $('stage-name').textContent = selected.name;
+  fitAllNames();
   $('stage-tag').textContent = selected.region;
 
   const skills = $('skills');
@@ -542,7 +572,7 @@ function renderStage() {
     stageImg.classList.add('hidden');
     stageCanvas.classList.remove('hidden');
     drawStage();
-  }
+  }  fitAllNames();
 }
 
 document.querySelectorAll('.ctl[data-mode]').forEach(b =>
