@@ -14,7 +14,7 @@ window.HEROES.push({
   ],
   bio: [
     'Once a daughter of the prestigious House Valthorne, renowned for its mastery of hemomancy, Morvanna was considered a disgrace to her noble bloodline, having inherited almost none of its magical gifts. Desperate to prove her worth, she joined an expedition to an ancient royal sepulchre, only to be abandoned by her companions during a sandstorm. Seeking shelter within the tomb, her bloodied hands accidentally awakened an ancient relic, triggering a dreadful transformation that stripped away her humanity but granted her unimaginable power.',
-    'Now embracing her monstrous existence, Morvanna has made the forgotten sepulchre her second home. Rumors speak of a gigantic crimson serpent with horns and wings that guards the tomb, driving away all who dare trespass. None know the creature’s true identity, but the legend has earned her a name whispered throughout the lands: <strong>The Crimson Warden</strong>.'
+    'Now embracing her monstrous existence, Morvanna has made the forgotten sepulchre her second home. Rumors speak of a gigantic crimson gorgon with horns and wings that guards the tomb, its gaze turning trespassers to stone. None know the creature’s true identity, but the legend has earned her a name whispered throughout the lands: <strong>The Crimson Warden</strong>.'
   ],
   skills: [
     {
