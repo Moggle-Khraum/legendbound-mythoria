@@ -13,7 +13,10 @@ window.HEROES.push({
     { name: 'Base', splash: 'assets/splash/Ignicius.webp' }
   ],
   bio: [
-    'Description coming soon.'
+    'Deep within the heart of the Ashen Mountains lies a forge that has burned for centuries, its flames never once extinguished. It is here that Ignicius, a master dwarven blacksmith, forged his reputation as one of the greatest metalworkers in the realm.',
+    'Unlike other smiths, Ignicius does not merely shape metal; he commands its very essence. Through ancient forging techniques and an unyielding mastery of fire, he crafts weapons capable of withstanding even the fiercest battles.',
+    'But when war threatened his homeland, Ignicius laid down his crafting tools and took up his own creation: a colossal <strong>warhammer</strong> infused with the fury of his forge. Now, he marches onto the battlefield, turning the ground beneath his enemies into molten earth and crushing those who dare stand against him.',
+    '<em>“Every metal has its breaking point. Let me show you yours.”</em>'
   ],
   skills: [
     {
