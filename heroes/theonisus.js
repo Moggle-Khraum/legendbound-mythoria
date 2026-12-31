@@ -10,6 +10,7 @@ window.HEROES.push({
   palette: { primary: '#f5d08a', accent: '#d8b76a', glow: '#fff3c4' },
   portrait: 'assets/portraits/theo_face.webp',
   background: 'assets/backgrounds/bg_theo.webp',
+  figure: 'assets/full/full_theo.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Theonisus.webp' }
   ],

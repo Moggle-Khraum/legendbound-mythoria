@@ -330,6 +330,25 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 }
 /* Names fit their box: size follows the name length */
 .fit-name { display: block; white-space: nowrap; line-height: 1.05; }
+
+/* Full-body figure: always fits inside the stage, never cropped */
+.figure-wrap {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  padding: 56px 18px 64px;            /* room for the top tag and bottom buttons */
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.figure-wrap.hidden { display: none !important; }
+.figure {
+  display: block; height: 100%; width: auto; max-width: 100%;
+  object-fit: contain; transform-origin: 50% 100%;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.65));
+  animation: figure-idle 5.5s ease-in-out infinite;
+}
+@keyframes figure-idle {
+  0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); }
+  50%      { transform: translateY(-0.7%) scaleY(1.012) rotate(0.25deg); }
+}
+@media (prefers-reduced-motion: reduce) { .figure { animation: none; } }
 </style>
 </head>
 <body>
@@ -375,6 +394,9 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 <section class="stage">
   <canvas id="stage-canvas"></canvas>
   <img id="stage-img" class="stage-art hidden" alt="">
+  <div class="figure-wrap hidden" id="figure-wrap">
+    <img id="figure-img" class="figure" alt="">
+  </div>
 
   <div class="stage-tag hidden" id="stage-tag">Aurelia Grand Capital</div>
   <div class="stage-watermark hidden" id="watermark">
@@ -565,15 +587,25 @@ function renderStage() {
   btnForm.classList.toggle('hidden', !multiForm);
   btnForm.textContent = form ? `Form: ${form.name}` : '';
 
-  if (artSrc) {
+  const figureWrap = document.getElementById('figure-wrap');
+  const figureImg = document.getElementById('figure-img');
+  if (selected && selected.figure) {
+    figureImg.src = selected.figure;
+    figureWrap.classList.remove('hidden');
+    stageImg.classList.add('hidden');
+    stageCanvas.classList.add('hidden');
+  } else if (artSrc) {
+    figureWrap.classList.add('hidden');
     stageImg.src = artSrc;
     stageImg.classList.remove('hidden');
     stageCanvas.classList.add('hidden');
   } else {
+    figureWrap.classList.add('hidden');
     stageImg.classList.add('hidden');
     stageCanvas.classList.remove('hidden');
     drawStage();
-  }  fitAllNames();
+  }
+  fitAllNames();
 }
 
 document.querySelectorAll('.ctl[data-mode]').forEach(b =>
