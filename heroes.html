@@ -331,6 +331,36 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 /* Names fit their box: size follows the name length */
 .fit-name { display: block; white-space: nowrap; line-height: 1.05; }
 
+/* Full-body altar scene: a square scene that fits the stage, so every part scales together */
+.figure-wrap { container-type: size; background: #0c0812 !important; }
+.scene {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(100cqw, 100cqh); aspect-ratio: 1 / 1; overflow: hidden;
+  background: radial-gradient(ellipse 62% 56% at 50% 65%, #3e2c4e 0%, #0c0812 72%, #0c0812 100%);
+}
+.scene .shaft {
+  position: absolute; left: 0; right: 0; top: 0; height: 70%;
+  clip-path: polygon(45% 0, 55% 0, 64% 66%, 36% 66%);
+  background: linear-gradient(rgba(170,205,255,.42), rgba(170,205,255,.04));
+  filter: blur(14px);
+}
+.scene .altar {
+  position: absolute; left: 23.5%; top: 56%; width: 53%; height: auto;
+}
+.scene .shadow { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; }
+.scene .pool {
+  top: 66.2%; width: 21.8%; height: 6.4%;
+  background: radial-gradient(ellipse at center, rgba(6,4,10,.75) 0%, rgba(6,4,10,0) 70%);
+}
+.scene .contact {
+  top: 66.2%; width: 11.6%; height: 2.8%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.92) 0%, rgba(0,0,0,0) 70%);
+}
+.scene .figure {
+  position: absolute; left: 18.65%; top: 3.8%; height: 64%; width: auto;
+  bottom: auto; max-width: none; max-height: none; transform: none;
+}
+
 /* Full-body figure: centered, sized to fit inside the stage, never cropped */
 .figure-wrap {
   position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
@@ -391,7 +421,15 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   <canvas id="stage-canvas"></canvas>
   <img id="stage-img" class="stage-art hidden" alt="">
   <div class="figure-wrap hidden" id="figure-wrap">
-    <img id="figure-img" class="figure" alt="">
+    <div class="scene">
+      <div class="shaft"></div>
+      <img class="altar" src="assets/altar/altar_platform.webp" alt="">
+      <div class="shadow pool" style="left:40.95%"></div>
+      <div class="shadow pool" style="left:61.25%"></div>
+      <div class="shadow contact" style="left:40.95%"></div>
+      <div class="shadow contact" style="left:61.25%"></div>
+      <img id="figure-img" class="figure" alt="">
+    </div>
   </div>
 
   <div class="stage-tag hidden" id="stage-tag">Aurelia Grand Capital</div>
@@ -590,7 +628,7 @@ function renderStage() {
   const figureImg = document.getElementById('figure-img');
   if (selected && selected.figure && viewMode === 'figure') {
     figureImg.src = selected.figure;
-    figureWrap.style.backgroundImage = selected.background ? `url("${selected.background}")` : '';
+    figureWrap.style.backgroundImage = '';
     figureWrap.classList.remove('hidden');
     stageImg.classList.add('hidden');
     stageCanvas.classList.add('hidden');
