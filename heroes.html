@@ -406,6 +406,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 
   <div class="stage-controls hidden" id="stage-controls">
     <button class="ctl active" data-mode="splash" type="button">Splash Art</button>
+    <button class="ctl" data-mode="figure" type="button">Full Body</button>
     <button class="ctl hidden" id="btn-form" type="button">Form</button>
   </div>
 </section>
@@ -477,7 +478,7 @@ function selectChampion(c) {
   selected = c;
   selectedSkill = 0;
   formIndex = 0;
-  viewMode = 'splash';
+  viewMode = c.figure ? 'figure' : 'splash';
   detailsOpen = true;
   renderRoster();
   renderDetails();
@@ -583,13 +584,15 @@ function renderStage() {
   document.querySelectorAll('.ctl[data-mode]').forEach(b =>
     b.classList.toggle('active', b.dataset.mode === viewMode));
 
+  const figBtn = document.querySelector('.ctl[data-mode="figure"]');
+  if (figBtn) figBtn.classList.toggle('hidden', !(selected && selected.figure));
   const multiForm = !!(selected && selected.forms && selected.forms.length > 1);
   btnForm.classList.toggle('hidden', !multiForm);
   btnForm.textContent = form ? `Form: ${form.name}` : '';
 
   const figureWrap = document.getElementById('figure-wrap');
   const figureImg = document.getElementById('figure-img');
-  if (selected && selected.figure) {
+  if (selected && selected.figure && viewMode === 'figure') {
     figureImg.src = selected.figure;
     figureWrap.classList.remove('hidden');
     stageImg.classList.add('hidden');
