@@ -336,21 +336,15 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
 }
 .figure-wrap.hidden { display: none !important; }
+.figure-wrap { background-size: cover; background-position: center; }
 .figure {
   position: absolute; left: 50%; bottom: 64px;
   width: auto; height: auto;
   max-width: calc(100% - 36px);      /* keep side margins */
   max-height: calc(100% - 120px);    /* keep room for the tag and buttons */
   transform: translateX(-50%);
-  transform-origin: 50% 100%;
   filter: drop-shadow(0 14px 22px rgba(0,0,0,.65));
-  animation: figure-idle 5.5s ease-in-out infinite;
 }
-@keyframes figure-idle {
-  0%, 100% { transform: translateX(-50%) translateY(0) scaleY(1) rotate(0deg); }
-  50%      { transform: translateX(-50%) translateY(-0.7%) scaleY(1.012) rotate(0.25deg); }
-}
-@media (prefers-reduced-motion: reduce) { .figure { animation: none; } }
 </style>
 </head>
 <body>
@@ -596,15 +590,18 @@ function renderStage() {
   const figureImg = document.getElementById('figure-img');
   if (selected && selected.figure && viewMode === 'figure') {
     figureImg.src = selected.figure;
+    figureWrap.style.backgroundImage = selected.background ? `url("${selected.background}")` : '';
     figureWrap.classList.remove('hidden');
     stageImg.classList.add('hidden');
     stageCanvas.classList.add('hidden');
   } else if (artSrc) {
+    figureWrap.style.backgroundImage = '';
     figureWrap.classList.add('hidden');
     stageImg.src = artSrc;
     stageImg.classList.remove('hidden');
     stageCanvas.classList.add('hidden');
   } else {
+    figureWrap.style.backgroundImage = '';
     figureWrap.classList.add('hidden');
     stageImg.classList.add('hidden');
     stageCanvas.classList.remove('hidden');
