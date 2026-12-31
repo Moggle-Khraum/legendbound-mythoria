@@ -9,6 +9,14 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#9fb8e0', accent: '#c8d4ea', glow: '#dfe9ff' },
   portrait: 'assets/portraits/velm_face.webp',
+  // FULL BODY (off until the image is ready). To turn it on:
+  //   1. Put a square cutout in assets/full/ (for example full_velm.webp)
+  //   2. Uncomment the next line and set the path
+  // figure: 'assets/full/full_velm.webp',
+  //
+  // Placement on the altar (square image, see the altar template):
+  //   figure top 3.8% from top, height 64%, feet at 65.2% from top,
+  //   feet centre at 51.5% across, foot marks at 41% and 61%.
   forms: [
     { name: 'Base', splash: 'assets/splash/Velmira.webp' }
   ],
