@@ -47,7 +47,7 @@ window.HEROES.push({
     {
       key: 'R', slot: 'Ultimate', name: 'Eclipse Execution', cost: 'TBD',
       desc: 'Single-target dash. Vaults high into the moonlight, locks onto an enemy, and delivers a multi-hit sai flurry. Deals bonus execute damage scaled to missing health and <strong>Severed Pulse</strong> stacks. Scoring a kill grants brief stealth and untargetability to escape.',
-      icon: 'assets/skills/velmira/eclipse.webp'
+      icon: 'assets/skills/velmira/execution.webp'
     }
   ]
 });
