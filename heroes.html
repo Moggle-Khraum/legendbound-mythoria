@@ -415,15 +415,15 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 }
 /* Phone portrait: sidebar slides over the stage; the altar scene fills the full screen */
 @media (orientation: portrait) and (max-width: 820px) {
-  body { position: relative; }
-  body .sidebar {
+  body.figure-mode { position: relative; }
+  body.figure-mode .sidebar {
     position: absolute; top: 0; bottom: 0; left: 0; z-index: 20;
     width: var(--sb-w); box-shadow: 6px 0 24px rgba(0,0,0,.55);
   }
-  body.collapsed .sidebar { width: 0; box-shadow: none; }
-  body .stage { width: 100% !important; height: 100% !important; flex: 1 1 100% !important; }
-  body .frame { width: 100cqw; height: 100cqh; aspect-ratio: auto; }
-  body .scene { top: 50%; transform: translate(-50%, -50%); }
+  body.figure-mode.collapsed .sidebar { width: 0; box-shadow: none; }
+  body.figure-mode .stage { width: 100% !important; height: 100% !important; flex: 1 1 100% !important; }
+  body.figure-mode .frame { width: 100cqw; height: 100cqh; aspect-ratio: auto; }
+  body.figure-mode .scene { top: 50%; transform: translate(-50%, -50%); }
 }
 </style>
 </head>
@@ -683,6 +683,7 @@ function currentForm() {
 function renderStage() {
   const stageEl = document.querySelector('.stage');
   stageEl.style.backgroundImage = selected && selected.background && viewMode === 'full' ? `url("${selected.background}")` : '';
+  document.body.classList.toggle('figure-mode', !!(selected && selected.figure && viewMode === 'figure'));
   stageEl.style.backgroundSize = 'cover';
   stageEl.style.backgroundPosition = 'center';
   const form = currentForm();
