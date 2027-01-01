@@ -332,7 +332,13 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 /* Names fit their box: size follows the name length */
 .fit-name { display: block; white-space: nowrap; line-height: 1.05; }
 
-/* Full-body altar scene: a square scene that fits the stage, so every part scales together */
+/* 16:9 frame, centered in the stage like the splash art, holds the altar scene */
+.frame {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(100cqw, calc(100cqh * 16 / 9)); aspect-ratio: 16 / 9;
+  container-type: size;
+}
+/* Full-body altar scene: a square scene that fits the 16:9 frame, so every part scales together */
 .figure-wrap { container-type: size; background: #0c0812 !important; }
 .scene {
   position: absolute; left: 50%; top: 8cqh; transform: translateX(-50%);
@@ -453,6 +459,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   <canvas id="stage-canvas"></canvas>
   <img id="stage-img" class="stage-art hidden" alt="">
   <div class="figure-wrap hidden" id="figure-wrap">
+    <div class="frame">
     <div class="scene">
       <div class="shaft"></div>
       <div class="particles" aria-hidden="true">
@@ -485,6 +492,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
       <div class="shadow contact" style="left:40.95%"></div>
       <div class="shadow contact" style="left:61.25%"></div>
       <img id="figure-img" class="figure" alt="">
+    </div>
     </div>
   </div>
 
