@@ -9,7 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#8a6fc0', accent: '#c8aa6e', glow: '#e2d2ff' },
   portrait: 'assets/portraits/morv_face.webp',
-  // figure: 'assets/full/full_morv.webp',  // Full Body, off until you adjust/enable it
+  figure: 'assets/full/full_morv.webp',  // Full Body, off until you adjust/enable it
   forms: [
     { name: 'Base', splash: 'assets/splash/Morvanna.webp' }
   ],
