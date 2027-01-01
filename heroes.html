@@ -470,14 +470,21 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 /* Keep the name and title readable on top of the Full Body scene */
 .stage-watermark, .stage-tag { z-index: 10; }
 /* Floating figures (no feet): one smaller, lighter shadow centred under them */
-body.floating .scene .foot-r { display: none !important; }
-body.floating .scene .pool.foot-l {
+body.shadow-floating .scene .foot-r { display: none !important; }
+body.shadow-floating .scene .pool.foot-l {
   left: 51.5% !important; top: 68%; width: 30%; height: 9.1%;
   background: radial-gradient(ellipse at center, rgba(18,18,22,.95) 0%, rgba(30,30,36,.75) 55%, rgba(30,30,36,0) 74%);
 }
-body.floating .scene .contact.foot-l {
+body.shadow-floating .scene .contact.foot-l {
   left: 51.5% !important; top: 68%; width: 8.4%; height: 2.1%;
   background: radial-gradient(ellipse at center, rgba(28,28,32,.9) 0%, rgba(28,28,32,0) 70%);
+}
+/* Coil creatures (no feet, body rests in a coil): one wide shadow under the coil */
+body.shadow-coil .scene .foot-r { display: none !important; }
+body.shadow-coil .scene .contact { display: none !important; }
+body.shadow-coil .scene .pool.foot-l {
+  left: 51.5% !important; top: 70%; width: 44%; height: 12%;
+  background: radial-gradient(ellipse at center, rgba(18,18,22,.95) 0%, rgba(30,30,36,.75) 55%, rgba(30,30,36,0) 74%);
 }
 </style>
 </head>
@@ -734,7 +741,8 @@ function renderStage() {
   const stageEl = document.querySelector('.stage');
   stageEl.style.backgroundImage = selected && selected.background && viewMode === 'full' ? `url("${selected.background}")` : '';
   document.body.classList.toggle('figure-mode', !!(selected && selected.figure && viewMode === 'figure'));
-  document.body.classList.toggle('floating', !!(selected && selected.floating && viewMode === 'figure'));
+  ['feet','floating','coil'].forEach(k => document.body.classList.remove('shadow-' + k));
+  if (selected && selected.figure && viewMode === 'figure') document.body.classList.add('shadow-' + (selected.shadow || 'feet'));
   stageEl.style.backgroundSize = 'cover';
   stageEl.style.backgroundPosition = 'center';
   const form = currentForm();
