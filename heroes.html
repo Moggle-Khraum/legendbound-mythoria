@@ -448,6 +448,25 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
     filter: blur(6px); mix-blend-mode: screen; pointer-events: none;
   }
 }
+/* Phone portrait: hide Close, lift the arrow above the sidebar, and bring the beam down to the altar */
+@media (orientation: portrait) and (max-width: 820px) {
+  .side-toggle { z-index: 30; }
+}
+@media (orientation: portrait) and (max-width: 820px) {
+  body.figure-mode .scene .shaft {
+    height: 76%; clip-path: polygon(42% 0, 58% 0, 68% 100%, 32% 100%);
+    background: linear-gradient(to bottom, rgba(170,205,255,.08) 0%, rgba(170,205,255,.4) 50%, rgba(235,244,255,.95) 100%);
+    filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+  body.figure-mode .scene .beam-pool {
+    display: block; position: absolute; left: 51.5%; top: 66%;
+    width: 42%; height: 12%; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(235,244,255,.6) 0%, rgba(170,205,255,.22) 45%, rgba(170,205,255,0) 70%);
+    filter: blur(6px); mix-blend-mode: screen; pointer-events: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -486,7 +505,6 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   </div>
 
   <div class="footer hidden" id="footer">
-    <button class="close-btn" id="close-btn" type="button">Close</button>
   </div>
 </aside>
 
@@ -694,10 +712,6 @@ roster.addEventListener('click', e => {
   }
 });
 
-$('close-btn').addEventListener('click', () => {
-  detailsOpen = false;
-  renderDetails();
-});
 
 // ============ STAGE VIEW (art, full screen, forms) ============
 function currentForm() {
