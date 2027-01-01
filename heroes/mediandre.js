@@ -10,6 +10,7 @@ window.HEROES.push({
   palette: { primary: '#9ff5d0', accent: '#c8aa6e', glow: '#e6fff4' },
   portrait: 'assets/portraits/meddy_face.webp',
   figure: 'assets/full/full_med.webp', // floating spectre: no feet, so it hovers over the altar
+  floating: true,  // no feet: uses the single centred shadow
   // ---------------------------------------------------------------
   // TUTORIAL: shadow for a floating figure (no feet, like a spectre)
   // ---------------------------------------------------------------

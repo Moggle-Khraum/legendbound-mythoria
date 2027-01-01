@@ -469,6 +469,16 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 }
 /* Keep the name and title readable on top of the Full Body scene */
 .stage-watermark, .stage-tag { z-index: 10; }
+/* Floating figures (no feet): one smaller, lighter shadow centred under them */
+body.floating .scene .foot-r { display: none !important; }
+body.floating .scene .pool.foot-l {
+  left: 51.5% !important; top: 68%; width: 21%; height: 9.1%;
+  background: radial-gradient(ellipse at center, rgba(18,18,22,.95) 0%, rgba(30,30,36,.75) 55%, rgba(30,30,36,0) 74%);
+}
+body.floating .scene .contact.foot-l {
+  left: 51.5% !important; top: 68%; width: 8.4%; height: 2.1%;
+  background: radial-gradient(ellipse at center, rgba(28,28,32,.9) 0%, rgba(28,28,32,0) 70%);
+}
 </style>
 </head>
 <body>
@@ -543,10 +553,10 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
       </div>
       <img class="altar" src="assets/altar/altar_platform.webp" alt="">
       <div class="beam-pool"></div>
-      <div class="shadow pool" style="left:40.95%"></div>
-      <div class="shadow pool" style="left:61.25%"></div>
-      <div class="shadow contact" style="left:40.95%"></div>
-      <div class="shadow contact" style="left:61.25%"></div>
+      <div class="shadow pool foot-l" style="left:40.95%"></div>
+      <div class="shadow pool foot-r" style="left:61.25%"></div>
+      <div class="shadow contact foot-l" style="left:40.95%"></div>
+      <div class="shadow contact foot-r" style="left:61.25%"></div>
       <img id="figure-img" class="figure" alt="">
     </div>
     </div>
@@ -724,6 +734,7 @@ function renderStage() {
   const stageEl = document.querySelector('.stage');
   stageEl.style.backgroundImage = selected && selected.background && viewMode === 'full' ? `url("${selected.background}")` : '';
   document.body.classList.toggle('figure-mode', !!(selected && selected.figure && viewMode === 'figure'));
+  document.body.classList.toggle('floating', !!(selected && selected.floating && viewMode === 'figure'));
   stageEl.style.backgroundSize = 'cover';
   stageEl.style.backgroundPosition = 'center';
   const form = currentForm();
