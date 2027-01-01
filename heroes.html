@@ -262,7 +262,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
 /* Names scale to fit their container and never wrap or get cropped */
 .details, .stage { container-type: inline-size; }
 .hero-name { white-space: nowrap; font-size: clamp(18px, min(9vh, 19cqi), 60px); }
-.stage-watermark { max-width: 80%; }
+.stage-watermark { width: 80%; max-width: 80%; }
 .stage-watermark .big { white-space: nowrap; font-size: clamp(22px, min(8vh, 12cqi), 72px); }
 
 /* Roster: three larger portraits per row */
@@ -872,6 +872,7 @@ window.addEventListener('resize', () => {
 // Sidebar collapse arrow
 document.getElementById('side-toggle').addEventListener('click', () => {
   document.body.classList.toggle('collapsed');
+  setTimeout(fitAllNames, 320); // refit names once the sidebar has finished sliding
 });
 // Re-fit the altar canvas whenever the stage changes size
 new ResizeObserver(() => {
