@@ -425,6 +425,28 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
   body.figure-mode .frame { width: 100cqw; height: 100cqh; aspect-ratio: auto; }
   body.figure-mode .scene { top: 50%; transform: translate(-50%, -50%); }
 }
+/* Desktop: bigger altar scene, sitting low on the stage, beam ends at the feet */
+.stage { overflow-x: hidden; }
+@media (min-width: 900px) and (min-height: 600px) {
+  .figure-wrap .frame { width: 100cqw; height: 100cqh; aspect-ratio: auto; }
+  .figure-wrap .scene { width: 118cqh; top: -2cqh; }
+  .figure-wrap .scene .shaft {
+    height: 74%; clip-path: polygon(42% 0, 58% 0, 68% 100%, 32% 100%);
+    background: linear-gradient(to bottom, rgba(170,205,255,.08) 0%, rgba(170,205,255,.4) 50%, rgba(235,244,255,.95) 100%);
+    filter: blur(10px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+}
+.beam-pool { display: none; }
+@media (min-width: 900px) and (min-height: 600px) {
+  .figure-wrap .scene .beam-pool {
+    display: block; position: absolute; left: 51.5%; top: 66%;
+    width: 42%; height: 12%; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(235,244,255,.6) 0%, rgba(170,205,255,.22) 45%, rgba(170,205,255,0) 70%);
+    filter: blur(6px); mix-blend-mode: screen; pointer-events: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -499,6 +521,7 @@ body.collapsed .side-toggle span { transform: rotate(180deg); }
         <span class="rune" style="--x:80%;--y:70%;--dl:5s">ᛞ</span>
       </div>
       <img class="altar" src="assets/altar/altar_platform.webp" alt="">
+      <div class="beam-pool"></div>
       <div class="shadow pool" style="left:40.95%"></div>
       <div class="shadow pool" style="left:61.25%"></div>
       <div class="shadow contact" style="left:40.95%"></div>
