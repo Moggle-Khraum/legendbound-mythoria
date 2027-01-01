@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#b48cff', accent: '#d8b76a', glow: '#7ef7ec' },
   portrait: 'assets/portraits/mne_face.webp',
+  // figure: 'assets/full/full_mnem.webp',  // Full Body, off until you adjust/enable it
   forms: [
     { name: 'Base', splash: 'assets/splash/Mnemonia.webp' }
   ],

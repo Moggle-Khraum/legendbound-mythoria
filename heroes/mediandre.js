@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#9ff5d0', accent: '#c8aa6e', glow: '#e6fff4' },
   portrait: 'assets/portraits/meddy_face.webp',
+  figure: 'assets/full/full_med.webp', // floating spectre: no feet, so it hovers over the altar
   forms: [
     { name: 'Base', splash: 'assets/splash/Mediandre.webp' }
   ],
