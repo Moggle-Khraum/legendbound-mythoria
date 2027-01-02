@@ -1,0 +1,38 @@
+name: Bump service worker cache
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'sw.js'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Increase CACHE version in sw.js
+        run: |
+          python3 - <<'PY'
+          import re
+          p = 'sw.js'
+          s = open(p, encoding='utf8').read()
+          m = re.search(r"const CACHE = 'mythoria-cache-v(\d+)';", s)
+          if not m:
+              raise SystemExit('CACHE line not found')
+          n = int(m.group(1)) + 1
+          s = s[:m.start()] + f"const CACHE = 'mythoria-cache-v{n}';" + s[m.end():]
+          open(p, 'w', encoding='utf8').write(s)
+          PY
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- sw.js; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump cache version [skip ci]"
+          git push
