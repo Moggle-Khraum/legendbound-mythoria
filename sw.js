@@ -1,5 +1,5 @@
 // Service worker: loads the latest files when online, and falls back to saved copies offline.
-const CACHE = 'mythoria-cache-v24';
+const CACHE = 'mythoria-cache-v25';
 const CORE = ['./', 'index.html', 'categories.html', 'heroes.html'];
 
 self.addEventListener('install', event => {
