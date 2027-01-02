@@ -765,6 +765,10 @@ function renderStage() {
   const figureImg = document.getElementById('figure-img');
   if (selected && selected.figure && viewMode === 'figure') {
     figureImg.src = selected.figure;
+    const nudge = selected.figureNudge;
+    figureImg.style.transform = nudge
+      ? `translateX(calc(-50% + ${nudge.x || 0}%)) scale(${nudge.scale || 1})`
+      : '';
     figureWrap.style.backgroundImage = '';
     figureWrap.classList.remove('hidden');
     stageImg.classList.add('hidden');
