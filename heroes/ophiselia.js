@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#7ef7ec', accent: '#d8b76a', glow: '#e0fffb' },
   portrait: 'assets/portraits/ophi_face.webp',
+  figure: 'assets/full/full_ophi.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Ophiselia.webp' }
   ],
