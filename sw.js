@@ -1,6 +1,6 @@
 // Service worker: serves saved files instantly, then quietly fetches the latest
 // version in the background. Visitors see updates on their next visit or refresh.
-const CACHE = 'mythoria-cache-v4';
+const CACHE = 'mythoria-cache-v5';
 const CORE = ['./', 'index.html', 'categories.html', 'heroes.html'];
 
 self.addEventListener('install', event => {
