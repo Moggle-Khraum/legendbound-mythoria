@@ -1,5 +1,5 @@
 // Service worker: loads the latest files when online, and falls back to saved copies offline.
-const CACHE = 'mythoria-cache-v7';
+const CACHE = 'mythoria-cache-v8';
 const CORE = ['./', 'index.html', 'categories.html', 'heroes.html'];
 
 self.addEventListener('install', event => {
@@ -21,6 +21,20 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  // Images: use the saved copy when we have one (they rarely change), otherwise download and save it
+  if (/\.(webp|png|jpe?g|svg)$/i.test(new URL(req.url).pathname)) {
+    event.respondWith(
+      caches.open(CACHE).then(async cache => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
 
   // Network first: always load the latest files when online; use the saved copy only when offline
   event.respondWith(

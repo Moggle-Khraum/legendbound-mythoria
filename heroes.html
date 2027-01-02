@@ -710,7 +710,7 @@ function renderDetails() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `skill ${i === selectedSkill ? 'active' : ''}`;
-    const icon = s.icon ? `<img src="${s.icon}" alt="${s.name}">` : SKILL_ICONS[i];
+    const icon = s.icon ? `<img src="${s.icon}" alt="${s.name}" loading="lazy" decoding="async">` : SKILL_ICONS[i];
     b.innerHTML = `${icon}<span class="skill-key">${s.key}</span>`;
     b.addEventListener('click', () => { selectedSkill = i; renderDetails(); });
     skills.appendChild(b);
