@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#d9573b', accent: '#c8aa6e', glow: '#ffd2b8' },
   portrait: 'assets/portraits/hroth_face.webp',
+  figure: 'assets/full/full_hroth.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/hrothgar.webp' }
   ],
