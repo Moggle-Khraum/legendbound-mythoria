@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#ff7a3d', accent: '#c8aa6e', glow: '#ffd2a8' },
   portrait: 'assets/portraits/igni_face.webp',
+  figure: 'assets/full/full_ignicius.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Ignicius.webp' }
   ],
