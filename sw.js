@@ -1,5 +1,4 @@
-// Service worker: serves saved files instantly, then quietly fetches the latest
-// version in the background. Visitors see updates on their next visit or refresh.
+// Service worker: loads the latest files when online, and falls back to saved copies offline.
 const CACHE = 'mythoria-cache-v5';
 const CORE = ['./', 'index.html', 'categories.html', 'heroes.html'];
 
@@ -23,16 +22,18 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
+  // Network first: always load the latest files when online; use the saved copy only when offline
   event.respondWith(
     caches.open(CACHE).then(async cache => {
-      const cached = await cache.match(req);
-      const fresh = fetch(req)
-        .then(res => {
-          if (res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fresh;
+      try {
+        const res = await fetch(req);
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (err) {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        throw err;
+      }
     })
   );
 });
