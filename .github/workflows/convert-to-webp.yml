@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: site-pipeline
+  cancel-in-progress: false
+
 jobs:
   convert:
     runs-on: ubuntu-latest
