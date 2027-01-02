@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#f5b84a', accent: '#d8b76a', glow: '#fff0c2' },
   portrait: 'assets/portraits/aegir_face.webp',
+  figure: 'assets/full/full_aegir.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Aegiron.webp' }
   ],

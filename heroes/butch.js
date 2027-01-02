@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#9bb36b', accent: '#c8aa6e', glow: '#e4f2c2' },
   portrait: 'assets/portraits/butch_face.webp',
+  figure: 'assets/full/full_butch.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Butch.webp' }
   ],
