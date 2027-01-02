@@ -10,7 +10,7 @@ window.HEROES.push({
   palette: { primary: '#7ef7ec', accent: '#d8b76a', glow: '#e0fffb' },
   portrait: 'assets/portraits/ophi_face.webp',
   figure: 'assets/full/full_ophi.webp',
-  figureNudge: { x: -1.6, scale: 0.97 },
+  figureNudge: { x: -1.6, y: 4, scale: 0.85 },
   forms: [
     { name: 'Base', splash: 'assets/splash/Ophiselia.webp' }
   ],

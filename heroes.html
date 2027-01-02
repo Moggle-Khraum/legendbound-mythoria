@@ -766,9 +766,16 @@ function renderStage() {
   if (selected && selected.figure && viewMode === 'figure') {
     figureImg.src = selected.figure;
     const nudge = selected.figureNudge;
-    figureImg.style.transform = nudge
-      ? `translateX(calc(-50% + ${nudge.x || 0}%)) scale(${nudge.scale || 1})`
-      : '';
+    if (nudge) {
+      // Centre the figure on the altar (disc centre is 51.5% across the scene), keeping her feet in place
+      figureImg.style.left = '51.5%';
+      figureImg.style.transformOrigin = '50% 100%';
+      figureImg.style.transform = `translate(calc(-50% + ${nudge.x || 0}%), ${nudge.y || 0}%) scale(${nudge.scale || 1})`;
+    } else {
+      figureImg.style.left = '';
+      figureImg.style.transformOrigin = '';
+      figureImg.style.transform = '';
+    }
     figureWrap.style.backgroundImage = '';
     figureWrap.classList.remove('hidden');
     stageImg.classList.add('hidden');
