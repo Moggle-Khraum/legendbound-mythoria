@@ -103,7 +103,12 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Convert images to WebP [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase -q origin main && git push -q origin HEAD:main && break
+              echo "Push attempt $i failed, retrying..."
+              sleep 5
+            done
+            git log --oneline -1
           fi
 
       - name: Report success
