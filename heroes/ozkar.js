@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#f0a84a', accent: '#c8aa6e', glow: '#ffe2a8' },
   portrait: 'assets/portraits/oz_face.webp',
+  figure: 'assets/full/full_ozkar.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Ozkar.webp' }
   ],
