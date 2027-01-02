@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#5fd38a', accent: '#c8aa6e', glow: '#d6ffe6' },
   portrait: 'assets/portraits/vael_face.webp',
+  figure: 'assets/full/full_vael.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/Vaelthira.webp' }
   ],
