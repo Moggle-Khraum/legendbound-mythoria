@@ -9,6 +9,7 @@ window.HEROES.push({
   unlocked: true,
   palette: { primary: '#5fd4ff', accent: '#c8aa6e', glow: '#d4f4ff' },
   portrait: 'assets/portraits/fornax_face.webp',
+  figure: 'assets/full/full_fornax.webp',
   forms: [
     { name: 'Base', splash: 'assets/splash/fornax.webp' }
   ],
